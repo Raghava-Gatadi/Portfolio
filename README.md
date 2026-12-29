@@ -2,7 +2,7 @@
 
 [Live site](https://raghava-gatadi.github.io/Portfolio/)
 
-A static, accessible portfolio focused on web and API security, source review, security automation, and software supply-chain contributions. Hosted at the existing GitHub Pages project URL.
+A plain, text-first portfolio focused on web and API security, source review, security automation, and software supply-chain contributions. Hosted at the existing GitHub Pages project URL.
 
 ## Develop locally
 
@@ -18,20 +18,19 @@ Open `http://127.0.0.1:8765/`. Python 3.9+ serves the site; the checker requires
 python3 tools/check_site.py
 ```
 
-The checker validates local links and fragments, assets, unique headings and IDs, metadata, sitemap coverage, and compatibility with the static CSP. The same check runs on pull requests and main-branch pushes. Browser checks should cover the homepage review steps, writing filters/search/empty results, native mobile menu, keyboard focus, and representative long-form articles.
+The checker validates local links and fragments, assets, unique headings and IDs, metadata, sitemap coverage, and compatibility with the static CSP. The same check runs on pull requests and main-branch pushes. Browser checks should cover keyboard focus, a narrow phone width, and representative long-form articles.
 
 ## Structure
 
-- `index.html`: introduction, selected projects, experience, writing, about, and contact.
-- `assets/css/site.css`: shared design tokens, responsive layouts, article styles, reduced-motion and print styles.
-- `assets/js/site.js`: progressive enhancements for the review illustration, writing search/filtering, and mobile menu dismissal.
-- `pages/writing.html`: the full searchable archive. All notes remain visible when JavaScript is unavailable.
+- `index.html`: introduction, experience, projects, recent writing, and education.
+- `assets/css/site.css`: the one stylesheet: colors, layout, article styles, and print styles. The site uses no JavaScript.
+- `pages/writing.html`: the full archive, grouped by topic.
 - `pages/projects.html`, `pages/research.html`, `pages/certifications.html`, `pages/contact.html`: supporting pages.
 - `projects/appsec-assistant.html`: source-review tooling case study.
 - `posts/`: the 12 original article URLs, preserved with the shared design.
 - `sitemap.xml`, `.nojekyll`: GitHub Pages metadata.
 
-All site resources use relative paths so the `/Portfolio/` project prefix works. To add an article, copy an article shell, give it a unique title/description/canonical URL, add an archive row, and update `sitemap.xml`. Keep the shared header/footer consistent between pages. Verify claims and ownership before publication. Keep training, employment, research, and collaborative contributions distinct. Label illustrative code clearly.
+All site resources use relative paths so the `/Portfolio/` project prefix works. To add an article, copy an article shell, give it a unique title/description/canonical URL, add it to the list on the writing page, and update `sitemap.xml`. Keep the shared header/footer consistent between pages. Verify claims and ownership before publication. Keep training, employment, research, and collaborative contributions distinct. Label illustrative code clearly.
 
 The current site uses the user-provided portrait, cropped and optimized as WebP. Social previews are local static artwork. Credential verification uses ordinary links to Credly, without embedded scripts or iframes. There are no analytics, tracking, forms, or third-party runtime requests.
 

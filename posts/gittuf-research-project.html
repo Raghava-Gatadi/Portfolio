@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contributing to trust in Git workflows | Raghava Gatadi</title>
 <meta name="description" content="Verified collaborative contributions to gittuf: Go command compatibility, signed-commit tests, and a Windows display-test fix.">
-<meta name="theme-color" content="#151715">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="canonical" href="https://raghava-gatadi.github.io/Portfolio/posts/gittuf-research-project.html">
@@ -19,58 +19,41 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/css/site.css">
-<script src="../assets/js/site.js" defer>
-</script>
 </head>
 <body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<div class="container nav-wrap">
-<a class="brand" href="../index.html" aria-label="Raghava Gatadi home"><span class="brand-mark" aria-hidden="true">rg<span>.</span></span><span class="brand-name">Raghava Gatadi</span></a>
-<nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../pages/writing.html" aria-current="page">Writing</a><a href="../index.html#about">About</a>
-</nav>
-<a class="nav-contact" href="../pages/contact.html">Let’s talk <span aria-hidden="true">↗</span></a>
-<details class="mobile-menu">
-<summary aria-label="Navigation menu"><span></span><span></span>
-</summary>
-<nav aria-label="Mobile navigation"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a href="../pages/writing.html" aria-current="page">Writing</a><a href="../index.html#about">About</a><a href="../pages/contact.html">Contact</a><a href="../pages/certifications.html">Credentials</a>
-</nav>
-</details>
-</div>
+<a class="site-name" href="../index.html">Raghava Gatadi</a>
+<nav aria-label="Main navigation"><a href="../pages/projects.html">Projects</a><a href="../pages/writing.html" aria-current="page">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
 </header>
-<main id="main" tabindex="-1" class="article-main container"><a class="back-link" href="../pages/writing.html">← All writing</a>
+<main id="main" tabindex="-1" class="article-main"><a class="back-link" href="../pages/writing.html">← All writing</a>
 <header class="article-heading">
-<p class="eyebrow">Software supply chain / Open source</p>
 <h1>Contributing to trust<br>in Git workflows.</h1>
 <p class="article-deck">What I contributed to gittuf: a collaborative compatibility layer, signed-commit tests, and a focused cross-platform fix.</p>
-<p class="mono article-date">Internship: May — August 2024 · Later upstream merges: September 2024 — January 2025</p>
+<p class="dateline">Internship: May — August 2024 · Later upstream merges: September 2024 — January 2025</p>
 </header>
 <article class="prose">
 <div class="highlight-box"><strong>Context.</strong> I worked with NYU’s Secure Systems Lab as a Security Engineering Intern / Open-Source Contributor. The work below was collaborative. My internship ran May–August 2024; subsequent review and merge dates reflect later open-source activity.</div>
 <h2>The problem: security inside an existing workflow</h2>
 <p>Git is central to how teams collaborate, but repository activity also needs a policy and audit model. The gittuf project adds security policy metadata and a Reference State Log (RSL) around Git workflows. A compatibility layer helps connect that model to commands developers already use.</p>
-<h2>01 / Git command compatibility in Go</h2>
+<h2>Git command compatibility in Go</h2>
 <p>I co-developed the merged gittuf-git command-compatibility implementation. It routes clone, push, pull, and fetch through gittuf-specific workflows and passes other commands to native Git.</p>
 <p>My contributions covered command-line argument processing, command routing, clone handling, RSL recording around push workflows, and RSL/policy metadata synchronization around native Git operations. This integrated existing gittuf repository APIs; it was not sole authorship of the underlying cryptographic verification system.</p>
-<p>The implementation also involved working-directory handling and error propagation, so failures in one step could be reported back through the command workflow.</p><a class="evidence-link" href="https://github.com/gittuf/gittuf/pull/440">PR #440 · Git compatibility · Merged September 26, 2024 ↗</a>
-<h2>02 / Signed-commit test coverage</h2>
-<p>I co-authored a merged test for <code>CommitUsingSpecificKey</code>, using an SSH ED25519 key. The test covers empty and populated trees, expected commit IDs, and reference-head assertions. Blob and tree construction support the commit test.</p><a class="evidence-link" href="https://github.com/gittuf/gittuf/pull/538">PR #538 · Signed-commit testing · Merged January 15, 2025 ↗</a>
-<h2>03 / Windows display-test behavior</h2>
-<p>I contributed a focused Windows-specific display-test fix: normalizing output whitespace before comparison. This addressed a platform-dependent paging/output mismatch, rather than a general process-execution or path-handling rewrite.</p><a class="evidence-link" href="https://github.com/gittuf/gittuf/pull/507">PR #507 · Windows display test · Merged September 24, 2024 ↗</a>
+<p>The implementation also involved working-directory handling and error propagation, so failures in one step could be reported back through the command workflow.</p><a class="evidence-link" href="https://github.com/gittuf/gittuf/pull/440">PR #440 · Git compatibility · Merged September 26, 2024</a>
+<h2>Signed-commit test coverage</h2>
+<p>I co-authored a merged test for <code>CommitUsingSpecificKey</code>, using an SSH ED25519 key. The test covers empty and populated trees, expected commit IDs, and reference-head assertions. Blob and tree construction support the commit test.</p><a class="evidence-link" href="https://github.com/gittuf/gittuf/pull/538">PR #538 · Signed-commit testing · Merged January 15, 2025</a>
+<h2>Windows display-test behavior</h2>
+<p>I contributed a focused Windows-specific display-test fix: normalizing output whitespace before comparison. This addressed a platform-dependent paging/output mismatch, rather than a general process-execution or path-handling rewrite.</p><a class="evidence-link" href="https://github.com/gittuf/gittuf/pull/507">PR #507 · Windows display test · Merged September 24, 2024</a>
 <h2>What this work taught me</h2>
 <p>Security tooling has to fit the behavior of the system it protects. Command semantics, metadata synchronization, working directories, and error paths all matter. Small, reviewable changes and precise tests make those assumptions easier for maintainers to inspect.</p>
 <p>That same principle carries into my application-security work: understand the execution path, identify where a trust decision happens, and explain the evidence clearly.</p>
 <div class="highlight-box">Explore the project at <a href="https://github.com/gittuf/gittuf">github.com/gittuf/gittuf</a>. The linked pull requests show the merged patches and collaborative attribution.</div>
 </article>
-<div class="article-end"><a class="text-link" href="../index.html#work">Back to selected work ↗</a>
+<div class="article-end"><a class="text-link" href="../index.html#work">Back to selected work</a>
 </div>
 </main>
 <footer class="site-footer">
-<div class="container footer-main"><a class="footer-name" href="../index.html">Raghava Gatadi<span>Application security &amp; security engineering</span></a>
-<div class="footer-links"><a href="https://github.com/Raghava-Gatadi">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn <span aria-hidden="true">↗</span></a><a href="../pages/certifications.html">Credentials <span aria-hidden="true">↗</span></a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Raghava in Gmail (opens in a new tab)">Email <span aria-hidden="true">↗</span></a>
-</div>
-</div>
-<div class="container footer-bottom"><span>© 2026 Raghava Gatadi</span><span>Built with care. Hosted on GitHub Pages.</span><a href="#top">Back to top ↑</a>
-</div>
+<p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
+<p>© 2026 Raghava Gatadi</p>
 </footer>
 </body>
 </html>

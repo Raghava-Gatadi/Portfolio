@@ -5,8 +5,8 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>When an application bug reaches the cloud | Raghava Gatadi</title>
 <meta content="A CloudGoat lab tracing SSRF through EC2 metadata, IAM credentials, S3, and Lambda, followed by log-based investigation." name="description"/>
-<meta content="#151715" name="theme-color"/>
-<meta content="dark" name="color-scheme"/>
+<meta content="#ffffff" name="theme-color"/>
+<meta content="light" name="color-scheme"/>
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
 <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" http-equiv="Content-Security-Policy"/>
 <link href="https://raghava-gatadi.github.io/Portfolio/posts/ec2-ssrf-imds.html" rel="canonical"/>
@@ -19,39 +19,20 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="../assets/css/site.css" rel="stylesheet"/>
-<script defer="" src="../assets/js/site.js">
-</script>
 </head>
 <body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<div class="container nav-wrap">
-<a aria-label="Raghava Gatadi home" class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark">rg<span>.</span></span><span class="brand-name">Raghava Gatadi</span></a>
-<nav aria-label="Main navigation" class="desktop-nav"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a aria-current="page" href="../pages/writing.html">Writing</a><a href="../index.html#about">About</a>
-</nav>
-<a class="nav-contact" href="../pages/contact.html">Let’s talk <span aria-hidden="true">↗</span></a>
-<details class="mobile-menu">
-<summary aria-label="Navigation menu"><span></span><span></span>
-</summary>
-<nav aria-label="Mobile navigation"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a aria-current="page" href="../pages/writing.html">Writing</a><a href="../index.html#about">About</a><a href="../pages/contact.html">Contact</a><a href="../pages/certifications.html">Credentials</a>
-</nav>
-</details>
-</div>
+<a class="site-name" href="../index.html">Raghava Gatadi</a>
+<nav aria-label="Main navigation"><a href="../pages/projects.html">Projects</a><a href="../pages/writing.html" aria-current="page">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
 </header>
-<main tabindex="-1" class="article-main container" id="main"><a class="back-link" href="../pages/writing.html">← All writing</a>
-<div class="article-context">Coursework / lab investigation. This article describes a controlled exercise, not a production incident.</div>
+<main tabindex="-1" class="article-main" id="main"><a class="back-link" href="../pages/writing.html">← All writing</a>
 <header class="mb-12">
 <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-8">
         EC2 SSRF &amp; IMDS Vulnerability Chain: From Web App to Full Account Compromise
       </h1>
-<div class="flex flex-wrap gap-6 text-xs font-mono text-gray-500 uppercase tracking-widest">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-red-500"></span>
-            Cloud Security Lab
-        </div>
-<span>September 2025</span>
-<span>8 Min Read</span>
-</div>
+<p class="dateline">Cloud Security Lab · September 2025 · 8 min read</p>
 </header>
+<div class="article-context">Coursework / lab investigation. This article describes a controlled exercise, not a production incident.</div>
 <div class="highlight-box">
 <p class="text-lg"><strong>Educational Project:</strong> This security analysis was conducted as part of <strong>ENPM665: Cloud Security</strong> at the University of Maryland. The investigation explores a simulated vulnerability chain involving Server-Side Request Forgery (SSRF), Instance Metadata Service (IMDS) exposure, and credential theft in an AWS environment.</p>
 </div>
@@ -124,15 +105,15 @@ Vulnerability: IMDSv1 (No session token required)</pre>
       </p>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
 <div class="stat-card border-l-4 border-l-red-500">
-<h4 class="text-white font-bold mb-2">⚠️ IMDSv1 Availability</h4>
+<h4 class="text-white font-bold mb-2">IMDSv1 Availability</h4>
 <p class="text-xs text-gray-500">If IMDSv2 had been enforced, the SSRF would have been neutralized. IMDSv2 requires a PUT request to generate a session token.</p>
 </div>
 <div class="stat-card border-l-4 border-l-red-500">
-<h4 class="text-white font-bold mb-2">⚠️ Overprivileged Role</h4>
+<h4 class="text-white font-bold mb-2">Overprivileged Role</h4>
 <p class="text-xs text-gray-500">The EC2 instance had a role attached that allowed it to read sensitive files from S3 unrelated to its web-serving function.</p>
 </div>
 <div class="stat-card border-l-4 border-l-red-500">
-<h4 class="text-white font-bold mb-2">⚠️ Secrets Management</h4>
+<h4 class="text-white font-bold mb-2">Secrets Management</h4>
 <p class="text-xs text-gray-500">Storing the <code>shepard</code> user credentials in a plaintext file on S3 created a "stepping stone" for the attacker.</p>
 </div>
 </div>
@@ -225,28 +206,24 @@ aws ec2 modify-instance-metadata-options \
 <div class="tech-tag">Cloud Security</div>
 <div class="tech-tag">Vulnerability Analysis</div>
 <div class="highlight-box">
-<h4 class="text-white font-bold mb-2">📚 Educational Context</h4>
+<h4 class="text-white font-bold mb-2">Educational Context</h4>
 <p class="mb-0">This security analysis was completed as part of <strong>ENPM665: Cloud Security</strong> at the University of Maryland. The scenario was created for educational purposes to develop practical skills in vulnerability chaining, EC2 security hardening, and IAM privilege analysis.</p>
 </div>
 </article>
 <section class="article-resources">
 <h2>Reports &amp; resources</h2>
 <ul>
-<li><a href="../assets/EC2_SSRF%26IMDS.pdf">Read the original project report (PDF) ↗</a>
+<li><a href="../assets/EC2_SSRF%26IMDS.pdf">Read the original project report (PDF)</a>
 </li>
 </ul>
 </section>
 <div class="article-end">
-<p>Thanks for reading.</p><a class="text-link" href="../pages/writing.html">Explore more notes ↗</a>
+<p>Thanks for reading.</p><a class="text-link" href="../pages/writing.html">Explore more notes</a>
 </div>
 </main>
 <footer class="site-footer">
-<div class="container footer-main"><a class="footer-name" href="../index.html">Raghava Gatadi<span>Application security &amp; security engineering</span></a>
-<div class="footer-links"><a href="https://github.com/Raghava-Gatadi">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn <span aria-hidden="true">↗</span></a><a href="../pages/certifications.html">Credentials <span aria-hidden="true">↗</span></a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Raghava in Gmail (opens in a new tab)">Email <span aria-hidden="true">↗</span></a>
-</div>
-</div>
-<div class="container footer-bottom"><span>© 2026 Raghava Gatadi</span><span>Built with care. Hosted on GitHub Pages.</span><a href="#top">Back to top ↑</a>
-</div>
+<p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
+<p>© 2026 Raghava Gatadi</p>
 </footer>
 </body>
 </html>

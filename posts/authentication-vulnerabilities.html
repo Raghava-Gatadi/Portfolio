@@ -5,8 +5,8 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Where authentication breaks | Raghava Gatadi</title>
 <meta content="Enumeration, password resets, session handling, and multi-factor logic explored through web security labs." name="description"/>
-<meta content="#151715" name="theme-color"/>
-<meta content="dark" name="color-scheme"/>
+<meta content="#ffffff" name="theme-color"/>
+<meta content="light" name="color-scheme"/>
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
 <meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" http-equiv="Content-Security-Policy"/>
 <link href="https://raghava-gatadi.github.io/Portfolio/posts/authentication-vulnerabilities.html" rel="canonical"/>
@@ -19,39 +19,20 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="../assets/css/site.css" rel="stylesheet"/>
-<script defer="" src="../assets/js/site.js">
-</script>
 </head>
 <body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<div class="container nav-wrap">
-<a aria-label="Raghava Gatadi home" class="brand" href="../index.html"><span aria-hidden="true" class="brand-mark">rg<span>.</span></span><span class="brand-name">Raghava Gatadi</span></a>
-<nav aria-label="Main navigation" class="desktop-nav"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a aria-current="page" href="../pages/writing.html">Writing</a><a href="../index.html#about">About</a>
-</nav>
-<a class="nav-contact" href="../pages/contact.html">Let’s talk <span aria-hidden="true">↗</span></a>
-<details class="mobile-menu">
-<summary aria-label="Navigation menu"><span></span><span></span>
-</summary>
-<nav aria-label="Mobile navigation"><a href="../index.html#work">Work</a><a href="../index.html#experience">Experience</a><a aria-current="page" href="../pages/writing.html">Writing</a><a href="../index.html#about">About</a><a href="../pages/contact.html">Contact</a><a href="../pages/certifications.html">Credentials</a>
-</nav>
-</details>
-</div>
+<a class="site-name" href="../index.html">Raghava Gatadi</a>
+<nav aria-label="Main navigation"><a href="../pages/projects.html">Projects</a><a href="../pages/writing.html" aria-current="page">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
 </header>
-<main tabindex="-1" class="article-main container" id="main"><a class="back-link" href="../pages/writing.html">← All writing</a>
-<div class="article-context">Technical notes from personal training and lab work. Examples are for authorized testing and learning.</div>
+<main tabindex="-1" class="article-main" id="main"><a class="back-link" href="../pages/writing.html">← All writing</a>
 <header class="mb-12">
 <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-8">
         Authentication Vulnerabilities Deep Dive: From Enumeration to 2FA Bypass
       </h1>
-<div class="flex flex-wrap gap-6 text-xs font-mono text-gray-500 uppercase tracking-widest">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-red-500"></span>
-            Web Security · Lab Notes
-        </div>
-<span>8 MARCH, 2026</span>
-<span>15 Min Read</span>
-</div>
+<p class="dateline">Web Security · Lab Notes · March 8, 2026 · 15 min read</p>
 </header>
+<div class="article-context">Technical notes from personal training and lab work. Examples are for authorized testing and learning.</div>
 <div class="highlight-box">
 <p class="text-lg"><strong>Overview:</strong> Authentication is the gatekeeper of every web application. When it fails, attackers gain unauthorized access to user accounts, sensitive data, and administrative functions. This post explores the most critical authentication vulnerabilities—from username enumeration and brute-force bypasses to 2FA logic flaws and password reset poisoning—with practical examples and defensive recommendations.</p>
 </div>
@@ -82,15 +63,15 @@
       </p>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
 <div class="stat-card">
-<h4 class="text-white font-bold mb-2">🔐 Something You Know</h4>
+<h4 class="text-white font-bold mb-2">Something You Know</h4>
 <p class="text-xs text-gray-500">Passwords, PINs, security questions. Most common but vulnerable to guessing, phishing, and credential stuffing.</p>
 </div>
 <div class="stat-card">
-<h4 class="text-white font-bold mb-2">📱 Something You Have</h4>
+<h4 class="text-white font-bold mb-2">Something You Have</h4>
 <p class="text-xs text-gray-500">Mobile devices, hardware tokens, smart cards. Adds a layer of security but can be lost, stolen, or bypassed via logic flaws.</p>
 </div>
 <div class="stat-card">
-<h4 class="text-white font-bold mb-2">👤 Something You Are</h4>
+<h4 class="text-white font-bold mb-2">Something You Are</h4>
 <p class="text-xs text-gray-500">Biometrics: fingerprints, facial recognition, behavioral patterns. Convenient but raises privacy concerns and can be spoofed.</p>
 </div>
 </div>
@@ -110,7 +91,7 @@
         Applications often leak username validity through subtle differences in their responses. Attackers monitor these signals to build a list of valid accounts:
       </p>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🔍 HTTP Status Code Differences</h4>
+<h4 class="text-white font-bold mb-2">HTTP Status Code Differences</h4>
 <p class="text-sm mb-2">A valid username might return <code>200 OK</code> while an invalid one returns <code>401 Unauthorized</code> or <code>403 Forbidden</code>.</p>
 <div class="code-block">
 <pre># Python detection script
@@ -126,7 +107,7 @@ def enumerate_usernames(url, usernames):
 </div>
 </div>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">📝 Error Message Variations</h4>
+<h4 class="text-white font-bold mb-2">Error Message Variations</h4>
 <p class="text-sm mb-2">Even a single character difference in error messages can leak information:</p>
 <ul class="text-sm text-gray-400">
 <li>"Invalid username or password" (generic, safe)</li>
@@ -162,20 +143,20 @@ def timing_enumeration(url, usernames):
 </div>
 </div>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🔒 Account Lockout Messages</h4>
+<h4 class="text-white font-bold mb-2">Account Lockout Messages</h4>
 <p class="text-sm mb-2">If an application locks accounts after failed attempts, the message "Account locked" confirms the username exists—even if the attacker never knew the correct password.</p>
 </div>
 <h3>Prevention Strategies</h3>
 <div class="defense-card">
-<strong class="text-white">✅ Use Generic Error Messages</strong>
+<strong class="text-white">Use Generic Error Messages</strong>
 <p class="text-sm text-gray-400 mt-2">Always return identical messages and HTTP status codes regardless of whether the username or password was incorrect.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Normalize Response Times</strong>
+<strong class="text-white">Normalize Response Times</strong>
 <p class="text-sm text-gray-400 mt-2">Add artificial delays to ensure all login attempts take approximately the same time, regardless of input validity.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Avoid Username Disclosure</strong>
+<strong class="text-white">Avoid Username Disclosure</strong>
 <p class="text-sm text-gray-400 mt-2">Don't reveal whether an email is registered during password reset or registration flows. Use "If this account exists, we've sent instructions."</p>
 </div>
 <h2>Category 2: Brute-Force Attacks &amp; Protection Bypasses</h2>
@@ -209,7 +190,7 @@ def brute_force_login(url, username, password_list):
         Applications often implement brute-force protection via account locking or IP-based rate limiting. Attackers have developed clever workarounds:
       </p>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🔄 Multiple Credentials Per Request</h4>
+<h4 class="text-white font-bold mb-2">Multiple Credentials Per Request</h4>
 <p class="text-sm mb-2">If an application accepts multiple username/password pairs in a single request (e.g., via JSON array), rate limits may apply per request, not per credential:</p>
 <div class="code-block">
 <pre># Bypass: Send 50 credentials in one request
@@ -224,7 +205,7 @@ requests.post(url, json=payload)  # Counts as 1 request</pre>
 </div>
 </div>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🌐 IP Rotation &amp; Proxy Chains</h4>
+<h4 class="text-white font-bold mb-2">IP Rotation &amp; Proxy Chains</h4>
 <p class="text-sm mb-2">When rate limiting is IP-based, attackers rotate source IPs using proxy lists or cloud functions:</p>
 <div class="code-block">
 <pre>import requests
@@ -249,20 +230,20 @@ def brute_force_with_rotation(url, username, passwords):
 </div>
 </div>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🔐 Exploiting Weak Lockout Logic</h4>
+<h4 class="text-white font-bold mb-2">Exploiting Weak Lockout Logic</h4>
 <p class="text-sm mb-2">Some applications reset failed attempt counters upon successful login. Attackers can intersperse correct passwords for other accounts to keep counters low while brute-forcing a target.</p>
 </div>
 <h3>Prevention Strategies</h3>
 <div class="defense-card">
-<strong class="text-white">✅ Implement Exponential Backoff</strong>
+<strong class="text-white">Implement Exponential Backoff</strong>
 <p class="text-sm text-gray-400 mt-2">Increase delay between attempts exponentially per account, not just per IP. Track attempts server-side with secure, tamper-proof storage.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Use CAPTCHA After Thresholds</strong>
+<strong class="text-white">Use CAPTCHA After Thresholds</strong>
 <p class="text-sm text-gray-400 mt-2">Require CAPTCHA completion after 3-5 failed attempts. Use modern, accessibility-friendly implementations like hCaptcha or reCAPTCHA v3.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Monitor for Credential Stuffing</strong>
+<strong class="text-white">Monitor for Credential Stuffing</strong>
 <p class="text-sm text-gray-400 mt-2">Detect patterns indicative of automated attacks: high request volume, rotating IPs, consistent user-agent strings. Integrate with threat intelligence feeds.</p>
 </div>
 <h2>Category 3: Two-Factor Authentication (2FA) Vulnerabilities</h2>
@@ -271,7 +252,7 @@ def brute_force_with_rotation(url, username, passwords):
       </p>
 <h3>Common 2FA Bypass Techniques</h3>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🚪 Skipping the Second Factor</h4>
+<h4 class="text-white font-bold mb-2">Skipping the Second Factor</h4>
 <p class="text-sm mb-2">If the application grants partial access after password verification, attackers may directly access "logged-in" endpoints before completing 2FA:</p>
 <div class="attack-flow">
 <div class="flow-step"><span class="flow-arrow">1→</span> POST /login with valid credentials</div>
@@ -281,7 +262,7 @@ def brute_force_with_rotation(url, username, passwords):
 </div>
 </div>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🔄 Flawed Verification Logic</h4>
+<h4 class="text-white font-bold mb-2">Flawed Verification Logic</h4>
 <p class="text-sm mb-2">Some applications use cookies to track which user is completing 2FA. If this cookie can be modified, attackers can submit valid codes for their own account while targeting a victim:</p>
 <div class="code-block">
 <pre># Attacker logs in with own credentials
@@ -301,7 +282,7 @@ for code in range(100000, 999999):
 </div>
 </div>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🔢 Brute-Forcing Short Codes</h4>
+<h4 class="text-white font-bold mb-2">Brute-Forcing Short Codes</h4>
 <p class="text-sm mb-2">If 2FA codes are short (4-6 digits) and lack rate limiting, they can be brute-forced. A 6-digit code has only 1,000,000 possibilities—trivial for automated tools:</p>
 <div class="code-block">
 <pre>def brute_force_2fa(url, session, max_attempts=1000000):
@@ -316,15 +297,15 @@ for code in range(100000, 999999):
 </div>
 <h3>Prevention Strategies</h3>
 <div class="defense-card">
-<strong class="text-white">✅ Enforce 2FA Completion Server-Side</strong>
+<strong class="text-white">Enforce 2FA Completion Server-Side</strong>
 <p class="text-sm text-gray-400 mt-2">Never grant access to protected resources until 2FA is fully verified. Use server-side session flags, not client-controlled cookies.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Use Sufficient Code Entropy</strong>
+<strong class="text-white">Use Sufficient Code Entropy</strong>
 <p class="text-sm text-gray-400 mt-2">Require 6+ digit codes with exponential backoff after failed attempts. Consider time-based (TOTP) or push-based methods over SMS.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Bind 2FA Sessions to User Context</strong>
+<strong class="text-white">Bind 2FA Sessions to User Context</strong>
 <p class="text-sm text-gray-400 mt-2">Ensure the user completing 2FA is the same user who initiated login. Validate user identity at each step using server-side session data.</p>
 </div>
 <h2>Category 4: Password Reset &amp; Change Vulnerabilities</h2>
@@ -336,7 +317,7 @@ for code in range(100000, 999999):
         Password reset poisoning occurs when an application uses untrusted input (like HTTP headers) to generate password reset links. Attackers can manipulate these to redirect victims to malicious domains:
       </p>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🎣 Host Header Injection</h4>
+<h4 class="text-white font-bold mb-2">Host Header Injection</h4>
 <p class="text-sm mb-2">If the application uses the <code>Host</code> header to construct reset URLs, attackers can poison the link:</p>
 <div class="code-block">
 <pre># Legitimate request:
@@ -363,7 +344,7 @@ email=victim@example.com
         Password change pages often reuse authentication logic from login forms. If not properly secured, they can be exploited to enumerate users or brute-force passwords:
       </p>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🎯 Direct Access Without Authentication</h4>
+<h4 class="text-white font-bold mb-2">Direct Access Without Authentication</h4>
 <p class="text-sm mb-2">If the password change endpoint doesn't verify the user is logged in, attackers can target arbitrary accounts by manipulating the username parameter:</p>
 <div class="code-block">
 <pre># Vulnerable endpoint: POST /change-password
@@ -379,15 +360,15 @@ requests.post('/change-password', data={
 </div>
 <h3>Prevention Strategies</h3>
 <div class="defense-card">
-<strong class="text-white">✅ Use Absolute, Whitelisted Domains</strong>
+<strong class="text-white">Use Absolute, Whitelisted Domains</strong>
 <p class="text-sm text-gray-400 mt-2">Never construct URLs from user-controllable headers. Use a hardcoded, allow-listed domain for all password reset links.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Require Current Password + Session Validation</strong>
+<strong class="text-white">Require Current Password + Session Validation</strong>
 <p class="text-sm text-gray-400 mt-2">Password change endpoints must verify the user is authenticated AND provide the current password. Use server-side session validation, not client parameters.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Implement Token Expiration &amp; Single-Use</strong>
+<strong class="text-white">Implement Token Expiration &amp; Single-Use</strong>
 <p class="text-sm text-gray-400 mt-2">Password reset tokens should expire quickly (15-30 minutes) and be invalidated after first use. Store token hashes, not plaintext, in the database.</p>
 </div>
 <h2>Category 5: "Remember Me" &amp; Session Management Flaws</h2>
@@ -405,7 +386,7 @@ requests.post('/change-password', data={
 <li><strong>Sequential IDs:</strong> Incrementing integers or easily guessable patterns</li>
 </ul>
 <div class="vuln-card">
-<h4 class="text-white font-bold mb-2">🔓 Token Reverse-Engineering</h4>
+<h4 class="text-white font-bold mb-2">Token Reverse-Engineering</h4>
 <p class="text-sm mb-2">If attackers can register their own account, they can analyze their token to deduce the generation formula:</p>
 <div class="code-block">
 <pre>import base64
@@ -436,15 +417,15 @@ for ts in range(1709230000, 1709240000):
 </div>
 <h3>Prevention Strategies</h3>
 <div class="defense-card">
-<strong class="text-white">✅ Use Cryptographically Secure Random Tokens</strong>
+<strong class="text-white">Use Cryptographically Secure Random Tokens</strong>
 <p class="text-sm text-gray-400 mt-2">Generate tokens with <code>secrets.token_urlsafe(32)</code> or equivalent. Ensure 128+ bits of entropy.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Store Token Hashes, Not Plaintext</strong>
+<strong class="text-white">Store Token Hashes, Not Plaintext</strong>
 <p class="text-sm text-gray-400 mt-2">Hash tokens before storing in the database (like passwords). This prevents token theft from database breaches.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Implement Token Rotation &amp; Expiration</strong>
+<strong class="text-white">Implement Token Rotation &amp; Expiration</strong>
 <p class="text-sm text-gray-400 mt-2">Issue new tokens on each use and invalidate old ones. Set reasonable expiration (7-30 days) and allow users to revoke sessions.</p>
 </div>
 <h2>Category 6: Offline Password Cracking</h2>
@@ -471,15 +452,15 @@ hashcat -m 3200 hashes.txt /usr/share/wordlists/rockyou.txt
 </div>
 <h3>Prevention Strategies</h3>
 <div class="defense-card">
-<strong class="text-white">✅ Use Adaptive, Memory-Hard Hashes</strong>
+<strong class="text-white">Use Adaptive, Memory-Hard Hashes</strong>
 <p class="text-sm text-gray-400 mt-2">Prefer Argon2id, bcrypt, or scrypt with appropriate work factors. These resist GPU/ASIC acceleration and scale with hardware improvements.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Always Salt Passwords</strong>
+<strong class="text-white">Always Salt Passwords</strong>
 <p class="text-sm text-gray-400 mt-2">Use unique, random salts per password (16+ bytes). Store salts alongside hashes. Never reuse salts across users.</p>
 </div>
 <div class="defense-card">
-<strong class="text-white">✅ Enforce Strong Password Policies</strong>
+<strong class="text-white">Enforce Strong Password Policies</strong>
 <p class="text-sm text-gray-400 mt-2">Require minimum length (12+ characters), complexity, and check against breached password databases (e.g., HaveIBeenPwned API).</p>
 </div>
 <h2>Building a Robust Authentication System: Defense-in-Depth</h2>
@@ -488,19 +469,19 @@ hashcat -m 3200 hashes.txt /usr/share/wordlists/rockyou.txt
       </p>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
 <div class="stat-card">
-<h4 class="text-white font-bold mb-2">🛡️ Input Validation &amp; Output Encoding</h4>
+<h4 class="text-white font-bold mb-2">Input Validation &amp; Output Encoding</h4>
 <p class="text-xs text-gray-500">Sanitize all user input. Encode outputs to prevent injection attacks that could bypass authentication logic.</p>
 </div>
 <div class="stat-card">
-<h4 class="text-white font-bold mb-2">🔐 Secure Session Management</h4>
+<h4 class="text-white font-bold mb-2">Secure Session Management</h4>
 <p class="text-xs text-gray-500">Use secure, HttpOnly, SameSite cookies. Implement proper session invalidation on logout and password change.</p>
 </div>
 <div class="stat-card">
-<h4 class="text-white font-bold mb-2">📊 Comprehensive Logging &amp; Monitoring</h4>
+<h4 class="text-white font-bold mb-2">Comprehensive Logging &amp; Monitoring</h4>
 <p class="text-xs text-gray-500">Log authentication events (success/failure, IP, user-agent). Alert on anomalous patterns: geographic impossibilities, velocity checks.</p>
 </div>
 <div class="stat-card">
-<h4 class="text-white font-bold mb-2">🧪 Regular Security Testing</h4>
+<h4 class="text-white font-bold mb-2">Regular Security Testing</h4>
 <p class="text-xs text-gray-500">Conduct automated scans, manual penetration tests, and bug bounty programs. Treat authentication as a critical attack surface.</p>
 </div>
 </div>
@@ -527,25 +508,21 @@ hashcat -m 3200 hashes.txt /usr/share/wordlists/rockyou.txt
 <section class="article-resources">
 <h2>Reports &amp; resources</h2>
 <ul>
-<li><a href="https://portswigger.net/web-security/authentication">🎓 PortSwigger Authentication Path Free interactive labs ↗</a>
+<li><a href="https://portswigger.net/web-security/authentication">PortSwigger Authentication Path Free interactive labs</a>
 </li>
-<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">📋 OWASP Authentication Cheat Sheet Implementation guidelines ↗</a>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP Authentication Cheat Sheet Implementation guidelines</a>
 </li>
-<li><a href="https://github.com/Raghava-Gatadi/auth-vulnerabilities-scripts">View on GitHub ↗</a>
+<li><a href="https://github.com/Raghava-Gatadi/auth-vulnerabilities-scripts">View on GitHub</a>
 </li>
 </ul>
 </section>
 <div class="article-end">
-<p>Thanks for reading.</p><a class="text-link" href="../pages/writing.html">Explore more notes ↗</a>
+<p>Thanks for reading.</p><a class="text-link" href="../pages/writing.html">Explore more notes</a>
 </div>
 </main>
 <footer class="site-footer">
-<div class="container footer-main"><a class="footer-name" href="../index.html">Raghava Gatadi<span>Application security &amp; security engineering</span></a>
-<div class="footer-links"><a href="https://github.com/Raghava-Gatadi">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn <span aria-hidden="true">↗</span></a><a href="../pages/certifications.html">Credentials <span aria-hidden="true">↗</span></a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Raghava in Gmail (opens in a new tab)">Email <span aria-hidden="true">↗</span></a>
-</div>
-</div>
-<div class="container footer-bottom"><span>© 2026 Raghava Gatadi</span><span>Built with care. Hosted on GitHub Pages.</span><a href="#top">Back to top ↑</a>
-</div>
+<p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
+<p>© 2026 Raghava Gatadi</p>
 </footer>
 </body>
 </html>
