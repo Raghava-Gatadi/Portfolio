@@ -1,11 +1,11 @@
 # Interactive portfolio rebuild — December 29, 2026
 
-The brief was to replace a text-led website with something more visual and enjoyable to explore, while avoiding fluorescent colors. The redesign uses original illustrations, a layered portrait scene, a local security playground, and optional project/search interactions. The existing GitHub Pages URL remains the deployment target.
+The brief was to replace a text-led website with something more visual and enjoyable to explore, while avoiding fluorescent colors. The redesign uses original illustrations, a layered portrait scene, a local security playground, and optional project interactions. The existing GitHub Pages URL remains the deployment target.
 
 ## What changed
 
 - Added six original SVG illustrations across selected work and the notebook; introduced a restrained navy, slate, off-white, and rust palette.
-- Added a portrait-card reverse with profile notes, native project-preview dialogs, a keyboard-friendly local search index, and topic/text filters for the writing archive.
+- Added a portrait-card reverse with profile notes, native project-preview dialogs, topic filters for the writing archive.
 - Built a fictional Maya/Leo notebook demo to illustrate the difference between authentication and object-level authorization. It does not make network requests or inspect external systems.
 - Refreshed all 19 pages with a shared responsive shell, a self-hosted licensed Sora font, readable typography, and article tables of contents.
 - Retained all 12 article URLs and all preformatted code examples from the current main-branch source.
@@ -20,9 +20,15 @@ The brief was to replace a text-led website with something more visual and enjoy
 - Original article code examples match the current source across all 12 article pages.
 - Browser checks covered every page at 390px and 1440px, with one h1, no broken loaded images, and no document-level horizontal overflow. The homepage also passes 320px and 768px width checks; the small-phone portrait framing was adjusted after inspection.
 - The playground returns the expected missing-check exposure, denied other-owner request, allowed own-note request, and reset state.
-- Verified portrait flipping, project previews, local search and no-match handling, Escape dismissal, combined notebook filters, and the native mobile menu.
+- Verified portrait flipping, project previews, Escape dismissal, notebook topic filters, and the native mobile menu.
 - The browser reported no JavaScript or CSP warnings/errors during the checks.
 
 ## Scope
 
 The demo is a deliberately small educational model, not an application assessment. Legacy technical article bodies were preserved rather than independently reproducing their experiments. The historical resume PDF remains unpromoted until a current resume is reviewed.
+
+## Navigation refinement
+
+Removed the header search control, dialog, index, keyboard shortcuts, and notebook text search. Kept notebook topic buttons and project previews. Replaced the generic tab icon with an RG monogram at a new asset URL to avoid the old cached icon.
+
+Follow-up verification: all 19 pages and 619 local references pass the checker; both scripts pass syntax checks. Browser checks confirmed no search controls, no dialog from `/`, working project preview and Escape dismissal, two Research notes and all 12 notes through topic buttons, no 390px overflow, and no console warnings or errors. Refreshed the social preview to show the simplified header.
