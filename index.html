@@ -26,65 +26,97 @@
 <nav aria-label="Main navigation"><a href="pages/projects.html">Projects</a><a href="pages/writing.html">Writing</a><a href="pages/certifications.html">Credentials</a><a href="pages/contact.html">Contact</a></nav>
 </header>
 <main id="main" tabindex="-1">
-<section class="intro">
-<img src="assets/portrait-2026.webp" alt="Raghava Gatadi" width="800" height="1000">
-<h1>Hi, I’m Raghava.</h1>
-<p>I work on application security. I test web apps and APIs, read source code to find where input and trust go wrong, and write small tools that make review easier.</p>
-<p>Right now I’m a cybersecurity graduate student at the University of Maryland, and I’m looking for full-time application security or security engineering roles starting <strong>Summer 2027</strong>.</p>
-<p>You can <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">email me</a>, or find me on <a href="https://github.com/Raghava-Gatadi">GitHub</a> and <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a>.</p>
-</section>
-
-<section id="experience">
+<section class="hero"><div class="wrap">
+<div class="hero-text">
+<p class="kicker">Application security &middot; College Park, MD</p>
+<h1>Raghava<br>Gatadi</h1>
+<p class="lead">I test web apps and APIs, read source code to find where input and trust go wrong, and build small tools that make review easier.</p>
+<p>Cybersecurity graduate student at the University of Maryland, looking for full-time application security or security engineering roles starting <strong>Summer 2027</strong>.</p>
+<p class="buttons"><a class="button" href="#work">See my work</a><a class="button ghost" href="pages/contact.html">Contact me</a></p>
+</div>
+<div class="portrait"><img src="assets/portrait-2026.webp" alt="Raghava Gatadi" width="800" height="1000"></div>
+</div></section>
+<div class="ticker"><ul class="wrap"><li>Web &amp; API testing</li><li>Source code review</li><li>Security automation</li><li>Software supply chain</li></ul></div>
+<section class="block" id="work"><div class="wrap">
+<h2>Projects</h2>
+<article class="project">
+<div class="panel blue" aria-hidden="true">
+<p class="panel-title">source &rarr; sink</p>
+<ol class="steps"><li>request input</li><li>helper function</li><li>sensitive call</li><li>your review queue</li></ol>
+</div>
+<div class="project-text">
+<h3><a href="projects/appsec-assistant.html">AppSec Assistant</a></h3>
+<p>An offline source-review tool. It maps entry points and request inputs, follows them through same-file Python helper calls, and produces a prioritized list for manual review.</p>
+<ul class="chips"><li>Python AST</li><li>Static analysis</li><li>HTML, JSON, SARIF</li></ul>
+<p class="actions"><a href="projects/appsec-assistant.html">Read about it</a><a href="https://github.com/Raghava-Gatadi/appsec-assistant">Source code</a></p>
+</div>
+</article>
+<article class="project flip">
+<div class="panel sun" aria-hidden="true">
+<p class="panel-title">checks</p>
+<ul class="checks"><li>HTTP / TLS config</li><li>secret scanning</li><li>dependency advisories</li><li>DNS records</li><li>exposed files</li></ul>
+</div>
+<div class="project-text">
+<h3><a href="https://github.com/Raghava-Gatadi/automation-scripts">automation-scripts</a></h3>
+<p>Small Python utilities for repeatable security checks. They flag candidates; findings still need validation.</p>
+<ul class="chips"><li>Python</li><li>OSV</li></ul>
+<p class="actions"><a href="https://github.com/Raghava-Gatadi/automation-scripts">Source code</a></p>
+</div>
+</article>
+<article class="project">
+<div class="panel ink">
+<p class="panel-title">merged upstream</p>
+<ul class="prs">
+<li><a href="https://github.com/gittuf/gittuf/pull/440"><b>#440</b> Git compatibility <span>Sep 2024</span></a></li>
+<li><a href="https://github.com/gittuf/gittuf/pull/507"><b>#507</b> Windows display test <span>Sep 2024</span></a></li>
+<li><a href="https://github.com/gittuf/gittuf/pull/538"><b>#538</b> Signed-commit testing <span>Jan 2025</span></a></li>
+</ul>
+</div>
+<div class="project-text">
+<h3><a href="posts/gittuf-research-project.html">gittuf contributions</a></h3>
+<p>Collaborative work on an open-source project that adds security policy to Git, started during my NYU Secure Systems Lab internship.</p>
+<ul class="chips"><li>Go</li><li>Git</li><li>Supply chain</li></ul>
+<p class="actions"><a href="posts/gittuf-research-project.html">Contribution notes</a></p>
+</div>
+</article>
+</div></section>
+<section class="block tint" id="experience"><div class="wrap">
 <h2>Experience</h2>
-<h3>Application Security Intern, CypherEdge</h3>
-<p class="when">January – August 2025</p>
-<ul>
+<div class="job"><div class="job-head"><p class="when">January – August 2025</p><h3>Application Security Intern</h3><p class="org">CypherEdge</p></div><ul>
 <li>Tested web applications and REST APIs for authentication, access-control and input-validation weaknesses, using Burp Suite and manual testing.</li>
 <li>Wrote up reproducible evidence and remediation guidance, then retested the developers’ fixes.</li>
 <li>Used Semgrep, dependency review, secret scanning and Python automation to support assessments.</li>
-</ul>
-<h3>Security Engineering Intern, NYU Secure Systems Lab</h3>
-<p class="when">May – August 2024</p>
-<ul>
+</ul></div>
+<div class="job"><div class="job-head"><p class="when">May – August 2024</p><h3>Security Engineering Intern</h3><p class="org">NYU Secure Systems Lab</p></div><ul>
 <li>Co-developed command routing for clone, push, pull and fetch in gittuf’s Go compatibility layer.</li>
 <li>Integrated existing gittuf APIs for Reference State Log recording and metadata synchronization.</li>
 <li>Contributed signed-commit testing and a Windows display-output fix through later merged upstream work.</li>
+</ul></div>
+</div></section>
+<section class="block" id="writing"><div class="wrap">
+<div class="title-row"><h2>Writing</h2><a href="pages/writing.html">All 12 posts</a></div>
+<ul class="cards">
+<li class="card blue"><a href="posts/access-control-vulnerabilities.html"><span class="kicker">Application security</span><strong>Access control: beyond the login screen</strong><span class="desc">IDOR, privilege escalation and testing authorization on the server.</span><span class="when">Mar 2026</span></a></li>
+<li class="card blue"><a href="posts/sql-injection-vulnerabilities.html"><span class="kicker">Application security</span><strong>SQL injection: from input to query</strong><span class="desc">UNION, Boolean and time-based techniques, and how to stop them.</span><span class="when">Mar 2026</span></a></li>
+<li class="card blue"><a href="posts/authentication-vulnerabilities.html"><span class="kicker">Application security</span><strong>Where authentication breaks</strong><span class="desc">Enumeration, password resets, sessions and MFA logic.</span><span class="when">Mar 2026</span></a></li>
+<li class="card sun"><a href="posts/aws-security-monitoring.html"><span class="kicker">Cloud security</span><strong>Detecting an AWS attack with CloudTrail</strong><span class="desc">Six Splunk detections on the Invictus IR red-team dataset.</span><span class="when">Jan 2026</span></a></li>
+<li class="card sun"><a href="posts/aws-breach-timeline.html"><span class="kicker">Cloud security</span><strong>Reconstructing a 48-minute AWS breach</strong><span class="desc">A simulated incident, traced through CloudTrail logs.</span><span class="when">Dec 2025</span></a></li>
+<li class="card sun"><a href="posts/hipaa-compliance-audit.html"><span class="kicker">Cloud security</span><strong>Reviewing cloud infrastructure for risk</strong><span class="desc">A course audit of AWS templates against HIPAA and CIS.</span><span class="when">Nov 2025</span></a></li>
 </ul>
-</section>
-
-<section id="work">
-<h2>Projects</h2>
-<h3><a href="projects/appsec-assistant.html">AppSec Assistant</a></h3>
-<p>An offline source-review tool. It maps entry points, request inputs and sensitive operations, follows input through same-file Python helper calls, and produces a prioritized list for manual review, with HTML, JSON and SARIF reports. <a href="https://github.com/Raghava-Gatadi/appsec-assistant">Source code</a>.</p>
-<h3><a href="https://github.com/Raghava-Gatadi/automation-scripts">automation-scripts</a></h3>
-<p>Small Python utilities for HTTP/TLS configuration, secret scanning, dependency advisories, DNS checks and exposed sensitive files. They flag candidates; findings still need validation.</p>
-<h3><a href="posts/gittuf-research-project.html">gittuf contributions</a></h3>
-<p>Collaborative work on an open-source project that adds security policy to Git: a Go command-compatibility layer, signed-commit tests and a Windows display-test fix. Started during my NYU Secure Systems Lab internship and merged upstream.</p>
-</section>
-
-<section id="writing">
-<h2>Writing</h2>
-<p>Lab notes, investigations and research.</p>
-<ul class="posts">
-<li><span class="date">Mar 2026</span><span><a href="posts/access-control-vulnerabilities.html">Access control: beyond the login screen</a></span></li>
-<li><span class="date">Mar 2026</span><span><a href="posts/sql-injection-vulnerabilities.html">SQL injection: from input to query</a></span></li>
-<li><span class="date">Mar 2026</span><span><a href="posts/authentication-vulnerabilities.html">Where authentication breaks</a></span></li>
-<li><span class="date">Feb 2026</span><span><a href="posts/gandalf-prompt-injection.html">Breaking Gandalf, a prompt injection challenge</a></span></li>
-<li><span class="date">Jan 2026</span><span><a href="posts/aws-security-monitoring.html">Detecting an AWS attack with CloudTrail</a></span></li>
-<li><span class="date">Dec 2025</span><span><a href="posts/aws-breach-timeline.html">Reconstructing a 48-minute AWS breach</a></span></li>
-</ul>
-<p><a href="pages/writing.html">All 12 posts</a></p>
-</section>
-
-<section id="about">
+</div></section>
+<section class="block tint" id="about"><div class="wrap">
 <h2>Education and credentials</h2>
-<ul>
-<li>M.Eng. Cybersecurity, University of Maryland, College Park (expected May 2027)</li>
-<li>B.Tech. Computer Science and Engineering, IIIT Dharwad (July 2025)</li>
-<li>CCSK v5, and <a href="pages/certifications.html">other credentials</a></li>
-<li>Preparing for OSWE (in progress, not yet certified)</li>
-</ul>
-</section>
+<div class="facts">
+<div><p class="when">Expected May 2027</p><h3>M.Eng. Cybersecurity</h3><p>University of Maryland, College Park</p></div>
+<div><p class="when">July 2025</p><h3>B.Tech. Computer Science &amp; Engineering</h3><p>IIIT Dharwad</p></div>
+<div><p class="when">Credentials</p><h3>CCSK v5</h3><p>OSWE preparation in progress, not yet certified. <a href="pages/certifications.html">All credentials</a></p></div>
+</div>
+</div></section>
+<section class="cta"><div class="wrap">
+<h2>Hiring for Summer 2027?</h2>
+<p>I’d like to hear about application security and security engineering roles.</p>
+<p class="buttons"><a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email me</a><a class="button ghost" href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a></p>
+</div></section>
 </main>
 <footer class="site-footer">
 <p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>

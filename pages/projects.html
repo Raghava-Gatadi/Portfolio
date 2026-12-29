@@ -26,23 +26,59 @@
 <nav aria-label="Main navigation"><a href="../pages/projects.html" aria-current="page">Projects</a><a href="../pages/writing.html">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
 </header>
 <main id="main" tabindex="-1">
-<h1>Projects</h1>
+<div class="page-banner"><div class="wrap"><h1>Projects</h1><p>Tools, open-source work and investigations.</p></div></div>
+<div class="wrap page-body">
+<article class="project">
+<div class="panel blue" aria-hidden="true">
+<p class="panel-title">source &rarr; sink</p>
+<ol class="steps"><li>request input</li><li>helper function</li><li>sensitive call</li><li>your review queue</li></ol>
+</div>
+<div class="project-text">
 <h3><a href="../projects/appsec-assistant.html">AppSec Assistant</a></h3>
-<p>An offline source-review tool. It maps entry points, request inputs and sensitive operations, follows input through same-file Python helper calls, and produces a prioritized list for manual review, with HTML, JSON and SARIF reports. <a href="https://github.com/Raghava-Gatadi/appsec-assistant">Source code</a>.</p>
+<p>An offline source-review tool. It maps entry points and request inputs, follows them through same-file Python helper calls, and produces a prioritized list for manual review.</p>
+<ul class="chips"><li>Python AST</li><li>Static analysis</li><li>HTML, JSON, SARIF</li></ul>
+<p class="actions"><a href="../projects/appsec-assistant.html">Read about it</a><a href="https://github.com/Raghava-Gatadi/appsec-assistant">Source code</a></p>
+</div>
+</article>
+<article class="project flip">
+<div class="panel sun" aria-hidden="true">
+<p class="panel-title">checks</p>
+<ul class="checks"><li>HTTP / TLS config</li><li>secret scanning</li><li>dependency advisories</li><li>DNS records</li><li>exposed files</li></ul>
+</div>
+<div class="project-text">
 <h3><a href="https://github.com/Raghava-Gatadi/automation-scripts">automation-scripts</a></h3>
-<p>Small Python utilities for HTTP/TLS configuration, secret scanning, dependency advisories, DNS checks and exposed sensitive files. They flag candidates; findings still need validation.</p>
-<h3><a href="../posts/gittuf-research-project.html">gittuf contributions</a></h3>
-<p>Collaborative work on an open-source project that adds security policy to Git: a Go command-compatibility layer, signed-commit tests and a Windows display-test fix. Started during my NYU Secure Systems Lab internship and merged upstream.</p>
-<h2>Cloud labs and research</h2>
-<ul class="posts">
-<li><span class="date">Jan 2026</span><span><a href="../posts/aws-security-monitoring.html">Detecting an AWS attack with CloudTrail</a><span class="note">Six Splunk detections on the Invictus IR red-team dataset.</span></span></li>
-<li><span class="date">Dec 2025</span><span><a href="../posts/aws-breach-timeline.html">Reconstructing a 48-minute AWS breach</a><span class="note">A simulated incident, traced through CloudTrail logs.</span></span></li>
-<li><span class="date">Nov 2025</span><span><a href="../posts/hipaa-compliance-audit.html">Reviewing cloud infrastructure for risk</a><span class="note">A course audit of AWS templates against HIPAA and CIS.</span></span></li>
-<li><span class="date">Oct 2025</span><span><a href="../posts/operation-broken-bridge.html">Operation Broken Bridge</a><span class="note">A multi-cloud connectivity and IAM exercise.</span></span></li>
-<li><span class="date">Sep 2025</span><span><a href="../posts/ec2-ssrf-imds.html">When an application bug reaches the cloud</a><span class="note">SSRF to EC2 metadata, IAM, S3 and Lambda in CloudGoat.</span></span></li>
-<li><span class="date">May 2025</span><span><a href="../posts/iot-federated-learning.html">IoT intrusion detection with federated learning</a><span class="note">Autoencoder anomaly detection and adversarial robustness.</span></span></li>
-<li><span class="date">Dec 2024</span><span><a href="../posts/puf-iot-authentication.html">PUF-based authentication for IoT WiFi</a><span class="note">A lightweight protocol against spoofing and replay.</span></span></li>
+<p>Small Python utilities for repeatable security checks. They flag candidates; findings still need validation.</p>
+<ul class="chips"><li>Python</li><li>OSV</li></ul>
+<p class="actions"><a href="https://github.com/Raghava-Gatadi/automation-scripts">Source code</a></p>
+</div>
+</article>
+<article class="project">
+<div class="panel ink">
+<p class="panel-title">merged upstream</p>
+<ul class="prs">
+<li><a href="https://github.com/gittuf/gittuf/pull/440"><b>#440</b> Git compatibility <span>Sep 2024</span></a></li>
+<li><a href="https://github.com/gittuf/gittuf/pull/507"><b>#507</b> Windows display test <span>Sep 2024</span></a></li>
+<li><a href="https://github.com/gittuf/gittuf/pull/538"><b>#538</b> Signed-commit testing <span>Jan 2025</span></a></li>
 </ul>
+</div>
+<div class="project-text">
+<h3><a href="../posts/gittuf-research-project.html">gittuf contributions</a></h3>
+<p>Collaborative work on an open-source project that adds security policy to Git, started during my NYU Secure Systems Lab internship.</p>
+<ul class="chips"><li>Go</li><li>Git</li><li>Supply chain</li></ul>
+<p class="actions"><a href="../posts/gittuf-research-project.html">Contribution notes</a></p>
+</div>
+</article>
+<h2>Cloud labs and research</h2>
+<ul class="cards">
+<li class="card sun"><a href="../posts/aws-security-monitoring.html"><span class="kicker">Cloud security</span><strong>Detecting an AWS attack with CloudTrail</strong><span class="desc">Six Splunk detections on the Invictus IR red-team dataset.</span><span class="when">Jan 2026</span></a></li>
+<li class="card sun"><a href="../posts/aws-breach-timeline.html"><span class="kicker">Cloud security</span><strong>Reconstructing a 48-minute AWS breach</strong><span class="desc">A simulated incident, traced through CloudTrail logs.</span><span class="when">Dec 2025</span></a></li>
+<li class="card sun"><a href="../posts/hipaa-compliance-audit.html"><span class="kicker">Cloud security</span><strong>Reviewing cloud infrastructure for risk</strong><span class="desc">A course audit of AWS templates against HIPAA and CIS.</span><span class="when">Nov 2025</span></a></li>
+<li class="card sun"><a href="../posts/operation-broken-bridge.html"><span class="kicker">Cloud security</span><strong>Operation Broken Bridge</strong><span class="desc">A multi-cloud connectivity and IAM exercise.</span><span class="when">Oct 2025</span></a></li>
+<li class="card sun"><a href="../posts/ec2-ssrf-imds.html"><span class="kicker">Cloud security</span><strong>When an application bug reaches the cloud</strong><span class="desc">SSRF to EC2 metadata, IAM, S3 and Lambda in CloudGoat.</span><span class="when">Sep 2025</span></a></li>
+<li class="card line"><a href="../posts/iot-federated-learning.html"><span class="kicker">Research</span><strong>IoT intrusion detection with federated learning</strong><span class="desc">Autoencoder anomaly detection and adversarial robustness.</span><span class="when">May 2025</span></a></li>
+<li class="card line"><a href="../posts/puf-iot-authentication.html"><span class="kicker">Research</span><strong>PUF-based authentication for IoT WiFi</strong><span class="desc">A lightweight protocol against spoofing and replay.</span><span class="when">Dec 2024</span></a></li>
+</ul>
+</div>
 </main>
 <footer class="site-footer">
 <p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>

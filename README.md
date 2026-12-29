@@ -2,7 +2,7 @@
 
 [Live site](https://raghava-gatadi.github.io/Portfolio/)
 
-A plain, text-first portfolio focused on web and API security, source review, security automation, and software supply-chain contributions. Hosted at the existing GitHub Pages project URL.
+A static portfolio focused on web and API security, source review, security automation, and software supply-chain contributions. Hosted at the existing GitHub Pages project URL.
 
 ## Develop locally
 
