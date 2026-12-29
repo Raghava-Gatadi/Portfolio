@@ -1,7 +1,7 @@
 "use strict";
 // Every project and article remains an ordinary HTML link. Enhancements stay local.
 document.documentElement.classList.add("js");
-const content = window.PORTFOLIO_CONTENT || { pages: [], projects: [] };
+const content = window.PORTFOLIO_CONTENT || { projects: [] };
 const base = document.body.dataset.base || "";
 const localHref = path => /^https:\/\//.test(path) ? path : base + path;
 
@@ -19,70 +19,6 @@ for (const dialog of document.querySelectorAll("dialog")) {
   dialog.addEventListener("close", () => {
     if (!document.querySelector("dialog[open]")) document.body.classList.remove("dialog-open");
   });
-}
-
-// Search the real pages and home sections, without a network request.
-const searchDialog = document.querySelector("#site-search");
-const searchInput = document.querySelector("#site-search-input");
-const searchList = document.querySelector("#site-search-results");
-const searchStatus = document.querySelector("#site-search-status");
-if (searchDialog && searchInput && searchList && searchStatus) {
-  const searchItems = content.pages.map(page => {
-    const li = document.createElement("li");
-    const a = document.createElement("a");
-    const category = document.createElement("span");
-    const title = document.createElement("strong");
-    a.href = localHref(page.url);
-    category.textContent = page.category;
-    title.textContent = page.title;
-    a.append(category, title);
-    li.append(a);
-    searchList.append(li);
-    return { li, a, text: `${page.title} ${page.category} ${page.description}`.toLocaleLowerCase() };
-  });
-  const filterSearch = () => {
-    const query = searchInput.value.trim().toLocaleLowerCase();
-    let matches = 0;
-    for (const item of searchItems) {
-      item.li.hidden = query !== "" && !query.split(/\s+/).every(word => item.text.includes(word));
-      if (!item.li.hidden) matches++;
-    }
-    searchStatus.textContent = matches ? `${matches} ${matches === 1 ? "destination" : "destinations"}${query ? " found" : " to explore"}` : "No matches. Try another topic.";
-  };
-  const showSearch = () => {
-    searchInput.value = "";
-    filterSearch();
-    openDialog(searchDialog);
-    searchInput.focus();
-  };
-  document.querySelectorAll("[data-open-search]").forEach(button => button.addEventListener("click", showSearch));
-  searchInput.addEventListener("input", filterSearch);
-  searchInput.addEventListener("keydown", event => {
-    const first = searchItems.find(item => !item.li.hidden);
-    if ((event.key === "ArrowDown" || event.key === "Enter") && first) {
-      event.preventDefault();
-      if (event.key === "Enter") first.a.click();
-      else first.a.focus();
-    }
-  });
-  searchList.addEventListener("keydown", event => {
-    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-    const links = searchItems.filter(item => !item.li.hidden).map(item => item.a);
-    const current = links.indexOf(document.activeElement);
-    if (current === -1) return;
-    event.preventDefault();
-    if (event.key === "ArrowUp" && current === 0) searchInput.focus();
-    else links[(current + (event.key === "ArrowDown" ? 1 : -1) + links.length) % links.length]?.focus();
-  });
-  searchItems.forEach(item => item.a.addEventListener("click", () => searchDialog.close()));
-  document.addEventListener("keydown", event => {
-    const typing = event.target instanceof Element && (event.target.closest("input, textarea, select") || event.target.isContentEditable);
-    if (!typing && !document.querySelector("dialog[open]") && (event.key === "/" || ((event.metaKey || event.ctrlKey) && event.key.toLocaleLowerCase() === "k"))) {
-      event.preventDefault();
-      showSearch();
-    }
-  });
-  filterSearch();
 }
 
 // A quick project overview, with a direct path to the source or full case study.
@@ -186,25 +122,22 @@ if (lab) {
   ready();
 }
 
-// The writing archive combines topic and text filters; all cards exist in HTML.
-const noteSearch = document.querySelector("#notes-search");
-if (noteSearch) {
+// Topic buttons filter the writing archive; all cards exist in HTML.
+if (document.querySelector("[data-note-filter]")) {
   const items = [...document.querySelectorAll("[data-note-item]")];
   const filters = [...document.querySelectorAll("[data-note-filter]")];
   let topic = "All";
   const filterNotes = () => {
-    const query = noteSearch.value.trim().toLocaleLowerCase();
     let matches = 0;
     for (const item of items) {
-      item.hidden = !((topic === "All" || item.dataset.category === topic) && (!query || query.split(/\s+/).every(word => item.textContent.toLocaleLowerCase().includes(word))));
+      item.hidden = topic !== "All" && item.dataset.category !== topic;
       if (!item.hidden) matches++;
     }
     filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.noteFilter === topic)));
-    document.querySelector("[data-notes-count]").textContent = `${matches} ${matches === 1 ? "note" : "notes"}${topic !== "All" || query ? " found" : " in the notebook"}`;
+    document.querySelector("[data-notes-count]").textContent = `${matches} ${matches === 1 ? "note" : "notes"}${topic !== "All" ? " in this topic" : " in the notebook"}`;
     document.querySelector("[data-notes-empty]").hidden = matches !== 0;
   };
   filters.forEach(button => button.addEventListener("click", () => { topic = button.dataset.noteFilter; filterNotes(); }));
-  noteSearch.addEventListener("input", filterNotes);
   filterNotes();
 }
 
