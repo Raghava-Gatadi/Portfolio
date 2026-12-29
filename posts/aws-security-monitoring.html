@@ -1,31 +1,47 @@
-<!DOCTYPE html>
-<html id="top" lang="en">
+<!doctype html>
+<html lang="en" id="top">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Detecting an AWS attack with CloudTrail | Raghava Gatadi</title>
-<meta content="Six Splunk detections and a reconstructed attack timeline using the Invictus IR red-team dataset." name="description"/>
-<meta content="#ffffff" name="theme-color"/>
-<meta content="light" name="color-scheme"/>
-<meta content="strict-origin-when-cross-origin" name="referrer"/>
-<meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" http-equiv="Content-Security-Policy"/>
-<link href="https://raghava-gatadi.github.io/Portfolio/posts/aws-security-monitoring.html" rel="canonical"/>
-<meta content="article" property="og:type"/>
-<meta content="Detecting an AWS attack with CloudTrail | Raghava Gatadi" property="og:title"/>
-<meta content="Six Splunk detections and a reconstructed attack timeline using the Invictus IR red-team dataset." property="og:description"/>
-<meta content="https://raghava-gatadi.github.io/Portfolio/posts/aws-security-monitoring.html" property="og:url"/>
-<meta content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.png" property="og:image"/>
-<meta content="Raghava Gatadi — Application Security Engineer" property="og:image:alt"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/css/site.css" rel="stylesheet"/>
+<meta name="description" content="Six Splunk detections and a reconstructed attack timeline using the Invictus IR red-team dataset.">
+<meta name="theme-color" content="#f6f7f9">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="https://raghava-gatadi.github.io/Portfolio/posts/aws-security-monitoring.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Detecting an AWS attack with CloudTrail | Raghava Gatadi">
+<meta property="og:description" content="Six Splunk detections and a reconstructed attack timeline using the Invictus IR red-team dataset.">
+<meta property="og:url" content="https://raghava-gatadi.github.io/Portfolio/posts/aws-security-monitoring.html">
+<meta property="og:image" content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.jpg">
+<meta property="og:image:alt" content="Raghava Gatadi — Application Security Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=workbench">
+<script src="../assets/js/content.js?v=workbench" defer>
+</script>
+<script src="../assets/js/site.js?v=workbench" defer>
+</script>
 </head>
-<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<body class="article-page" data-base="../"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="site-name" href="../index.html">Raghava Gatadi</a>
-<nav aria-label="Main navigation"><a href="../pages/projects.html">Projects</a><a href="../pages/writing.html" aria-current="page">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
+<div class="wrap nav-wrap">
+<a class="brand" href="../index.html" aria-label="Raghava Gatadi home"><span class="brand-glyph" aria-hidden="true">{<i>·</i>}</span><span>Raghava<span class="brand-period">.</span></span></a>
+<nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html" aria-current="page">Notes</a><a href="../index.html#about">About</a>
+</nav>
+<div class="nav-actions"><button class="search-trigger js-only" data-open-search aria-label="Search the portfolio"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>/</kbd></button><a class="nav-contact" href="../pages/contact.html">Let’s talk</a>
+<details class="mobile-menu">
+<summary aria-label="Navigation menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</summary>
+<nav aria-label="Mobile navigation"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html" aria-current="page">Notes</a><a href="../index.html#about">About</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a>
+</nav>
+</details>
+</div>
+</div>
 </header>
-<main tabindex="-1" class="article-main" id="main"><a class="back-link" href="../pages/writing.html">← All writing</a>
+<main class="article-main wrap" id="main" tabindex="-1"><a class="back-link" href="../pages/writing.html">← All writing</a>
 <header class="mb-12">
 <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-8">
         Engineering High-Fidelity Splunk Alerts for AWS Threat Detection
@@ -36,11 +52,30 @@
 <div class="highlight-box">
 <p class="text-lg"><strong>The Objective:</strong> To transition from "noisy" signature-based alerts to behavioral detections capable of identifying a multi-stage cloud breach across the entire Kill Chain—from reconnaissance to data destruction.</p>
 </div>
+<details class="article-toc">
+<summary>Inside this note</summary>
+<ul>
+<li><a href="#section-1">The Detection Strategy</a>
+</li>
+<li><a href="#section-2">Technical Deep Dive: Key Logic</a>
+</li>
+<li><a href="#section-3">Threat Actor Profile: bert-jan</a>
+</li>
+<li><a href="#section-4">Incident Reconstruction (The 55-Minute Attack)</a>
+</li>
+<li><a href="#section-5">MITRE ATT&amp;CK Cloud Matrix Coverage</a>
+</li>
+<li><a href="#section-6">Lessons Learned</a>
+</li>
+<li><a href="#section-7">Conclusion</a>
+</li>
+</ul>
+</details>
 <article class="prose text-gray-400">
 <p>
         Cloud environments generate a massive volume of logs. For a Security Operations Center (SOC), the challenge isn't finding data—it's finding <strong>signal</strong> within the noise. In this project, I utilized the <strong>Invictus IR AWS Attack Dataset</strong> to engineer a suite of custom detection rules in Splunk Enterprise, mapped to the <strong>MITRE ATT&amp;CK Cloud Matrix</strong>.
       </p>
-<h2>The Detection Strategy</h2>
+<h2 id="section-1">The Detection Strategy</h2>
 <p>
         Most "out-of-the-box" AWS alerts trigger on single events, such as a failed login. However, sophisticated attackers like the one profiled in this dataset (<code>bert-jan</code>) use automated scripts that mimic administrative behavior. My strategy focused on <strong>Statistical Thresholding</strong> and <strong>Cardinality Analysis</strong>.
       </p>
@@ -58,7 +93,7 @@
 <div class="text-gray-500 text-xs uppercase mt-2 tracking-widest">Aligned</div>
 </div>
 </div>
-<h2>Technical Deep Dive: Key Logic</h2>
+<h2 id="section-2">Technical Deep Dive: Key Logic</h2>
 <h3>1. API Reconnaissance Spike <span class="mitre-tag">T1595.002</span>
 </h3>
 <p>
@@ -162,7 +197,7 @@
        (actions_taken="DeleteTrail" OR actions_taken="DeleteKey"))</pre>
 </div>
 <p><strong>Validation:</strong> Cross-correlated with CloudTrail tampering activity, catching the final <code>DeleteTrail</code> event at 12:35 PM.</p>
-<h2>Threat Actor Profile: bert-jan</h2>
+<h2 id="section-3">Threat Actor Profile: bert-jan</h2>
 <p>
         Understanding the adversary is critical for tuning detections. The primary actor in this simulation exhibited clear behavioral patterns:
       </p>
@@ -175,7 +210,7 @@
 <p>
         The use of the <strong>Stratus Red Team Framework</strong> was evident through automated role names (<code>stratus-red-team-get-usr-data-role</code>) and high-frequency API calls that triggered throttling exceptions—a key indicator of scripted tooling.
       </p>
-<h2>Incident Reconstruction (The 55-Minute Attack)</h2>
+<h2 id="section-4">Incident Reconstruction (The 55-Minute Attack)</h2>
 <p>
         By correlating the custom alerts, I was able to reconstruct a precise timeline of the breach. This timeline demonstrates how behavioral detections catch attackers even when they attempt to hide their tracks.
       </p>
@@ -212,7 +247,7 @@
 <div class="highlight-box">
 <p><strong>Key Insight:</strong> The attack event rate spiked <strong>+221%</strong> during the escalation phase (6.75 → 21.7 events/min). This velocity change alone is a powerful behavioral indicator of automated attack tooling.</p>
 </div>
-<h2>MITRE ATT&amp;CK Cloud Matrix Coverage</h2>
+<h2 id="section-5">MITRE ATT&amp;CK Cloud Matrix Coverage</h2>
 <p>
         Each detection rule was explicitly mapped to adversary techniques to ensure comprehensive coverage across the attack lifecycle:
       </p>
@@ -224,7 +259,7 @@
 <div class="stat-card"><span class="mitre-tag">T1550.001</span> Use Alternate Authentication Material</div>
 <div class="stat-card"><span class="mitre-tag">T1485 / T1490</span> Data Destruction / Inhibit System Recovery</div>
 </div>
-<h2>Lessons Learned</h2>
+<h2 id="section-6">Lessons Learned</h2>
 <ul>
 <li><strong>Behavior &gt; Signatures:</strong> Counting distinct API calls (<code>dc()</code>) is far more effective than raw volume for detecting reconnaissance.</li>
 <li><strong>Context Matters:</strong> Correlating <code>AccessDenied</code> errors with specific API names (<code>DescribeInstanceAttribute</code>) reduces false positives.</li>
@@ -232,7 +267,7 @@
 <li><strong>Dynamic Severity Saves Time:</strong> Routing alerts by failure volume helps analysts prioritize true threats.</li>
 <li><strong>Test Against Real Data:</strong> Validating rules against the Invictus dataset confirmed 100% coverage of the simulated attack chain.</li>
 </ul>
-<h2>Conclusion</h2>
+<h2 id="section-7">Conclusion</h2>
 <p>
         This project proves that effective AWS detection requires moving beyond simple signatures. By focusing on <strong>behavioral deviations</strong> (spikes in unique API calls) and <strong>intent-based errors</strong> (<code>UnauthorizedOperation</code>), I built a detection suite that identified the adversary at every stage of the lifecycle—from initial foot printing to final evidence destruction.
       </p>
@@ -254,8 +289,35 @@
 </div>
 </main>
 <footer class="site-footer">
-<p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
-<p>© 2026 Raghava Gatadi</p>
+<div class="wrap footer-top"><a class="footer-signature" href="../index.html">Raghava Gatadi<span>Curiosity is part of the job.</span></a>
+<div class="footer-links"><a href="https://github.com/Raghava-Gatadi">GitHub</a><a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a><a href="../pages/certifications.html">Credentials</a><a class="" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+</div>
+</div>
+<div class="wrap footer-bottom"><span>© 2026 Raghava Gatadi</span><span>Made to be explored. Hosted on GitHub Pages.</span><a href="#top">Back to top</a>
+</div>
 </footer>
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
+<div class="dialog-top">
+<h2 id="search-title">Where shall we look?</h2><button class="icon-button" data-close-dialog aria-label="Close search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div><label class="search-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Search projects, notes, and pages</span><input type="search" id="site-search-input" placeholder="Try source review, AWS, or authentication…" autocomplete="off"></label>
+<p class="search-status" id="site-search-status" role="status" aria-live="polite">
+</p>
+<ul class="search-results" id="site-search-results">
+</ul>
+<p class="dialog-hint">Type to filter. Use Tab or the arrow keys to explore. Esc closes.</p>
+</dialog>
+<dialog class="project-dialog" id="project-peek" aria-labelledby="peek-title">
+<div class="dialog-top">
+<p class="eyebrow" id="peek-category">Project notes</p><button class="icon-button" data-close-dialog aria-label="Close project preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<h2 id="peek-title">
+</h2>
+<p id="peek-description">
+</p>
+<ul id="peek-highlights">
+</ul>
+<div class="peek-scope" id="peek-scope">
+</div><a class="button primary" id="peek-link" href="../projects/appsec-assistant.html">Read the case study</a>
+</dialog>
 </body>
 </html>

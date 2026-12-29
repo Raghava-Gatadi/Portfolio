@@ -26,7 +26,7 @@ class Page(HTMLParser):
         self.lang = ''
         self.csp = ''
         source = path.read_text(encoding='utf-8')
-        if '__PRESERVE_CODE_' in source: self.errors.append('unresolved formatting placeholder')
+        if '__PRESERVE_CODE_' in source or '__CODE_SLOT_' in source: self.errors.append('unresolved formatting placeholder')
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
@@ -52,7 +52,7 @@ class Page(HTMLParser):
                 self.references.append(val)
                 if val.startswith('/'):
                     self.errors.append('root-relative path breaks project hosting: ' + val)
-            if tag == 'img' and not attrs.get('alt'): self.errors.append('image is missing alt text')
+            if tag == 'img' and 'alt' not in attrs: self.errors.append('image is missing alt attribute')
             if tag == 'a' and attrs.get('target') == '_blank' and 'noopener' not in attrs.get('rel', ''):
                 self.errors.append('new-window link is missing noopener')
             if tag in ('script', 'img') and val and urlsplit(val).scheme:

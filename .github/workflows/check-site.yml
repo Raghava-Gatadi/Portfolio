@@ -17,3 +17,8 @@ jobs:
           python-version: '3.12'
       - name: Check links, assets, metadata, and static security policy
         run: python tools/check_site.py
+
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check assets/js/content.js
+          node --check assets/js/site.js

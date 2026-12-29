@@ -4,85 +4,209 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Raghava Gatadi</title>
-<meta name="description" content="AppSec tooling, open-source software supply-chain contributions, cloud investigations, and security research.">
-<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Explore source-review tooling, security automation, collaborative gittuf contributions, and cloud-security labs.">
+<meta name="theme-color" content="#f6f7f9">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="canonical" href="https://raghava-gatadi.github.io/Portfolio/pages/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Projects | Raghava Gatadi">
-<meta property="og:description" content="AppSec tooling, open-source software supply-chain contributions, cloud investigations, and security research.">
+<meta property="og:description" content="Explore source-review tooling, security automation, collaborative gittuf contributions, and cloud-security labs.">
 <meta property="og:url" content="https://raghava-gatadi.github.io/Portfolio/pages/projects.html">
-<meta property="og:image" content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.png">
+<meta property="og:image" content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.jpg">
 <meta property="og:image:alt" content="Raghava Gatadi — Application Security Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/Sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=workbench">
+<script src="../assets/js/content.js?v=workbench" defer>
+</script>
+<script src="../assets/js/site.js?v=workbench" defer>
+</script>
 </head>
-<body class=""><a class="skip-link" href="#main">Skip to content</a>
+<body class="" data-base="../"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="site-name" href="../index.html">Raghava Gatadi</a>
-<nav aria-label="Main navigation"><a href="../pages/projects.html" aria-current="page">Projects</a><a href="../pages/writing.html">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
+<div class="wrap nav-wrap">
+<a class="brand" href="../index.html" aria-label="Raghava Gatadi home"><span class="brand-glyph" aria-hidden="true">{<i>·</i>}</span><span>Raghava<span class="brand-period">.</span></span></a>
+<nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html">Notes</a><a href="../index.html#about">About</a>
+</nav>
+<div class="nav-actions"><button class="search-trigger js-only" data-open-search aria-label="Search the portfolio"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>/</kbd></button><a class="nav-contact" href="../pages/contact.html">Let’s talk</a>
+<details class="mobile-menu">
+<summary aria-label="Navigation menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</summary>
+<nav aria-label="Mobile navigation"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html">Notes</a><a href="../index.html#about">About</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a>
+</nav>
+</details>
+</div>
+</div>
 </header>
 <main id="main" tabindex="-1">
-<div class="page-banner"><div class="wrap"><h1>Projects</h1><p>Tools, open-source work and investigations.</p></div></div>
-<div class="wrap page-body">
-<article class="project">
-<div class="panel blue" aria-hidden="true">
-<p class="panel-title">source &rarr; sink</p>
-<ol class="steps"><li>request input</li><li>helper function</li><li>sensitive call</li><li>your review queue</li></ol>
-</div>
-<div class="project-text">
-<h3><a href="../projects/appsec-assistant.html">AppSec Assistant</a></h3>
-<p>An offline source-review tool. It maps entry points and request inputs, follows them through same-file Python helper calls, and produces a prioritized list for manual review.</p>
-<ul class="chips"><li>Python AST</li><li>Static analysis</li><li>HTML, JSON, SARIF</li></ul>
-<p class="actions"><a href="../projects/appsec-assistant.html">Read about it</a><a href="https://github.com/Raghava-Gatadi/appsec-assistant">Source code</a></p>
-</div>
-</article>
-<article class="project flip">
-<div class="panel sun" aria-hidden="true">
-<p class="panel-title">checks</p>
-<ul class="checks"><li>HTTP / TLS config</li><li>secret scanning</li><li>dependency advisories</li><li>DNS records</li><li>exposed files</li></ul>
-</div>
-<div class="project-text">
-<h3><a href="https://github.com/Raghava-Gatadi/automation-scripts">automation-scripts</a></h3>
-<p>Small Python utilities for repeatable security checks. They flag candidates; findings still need validation.</p>
-<ul class="chips"><li>Python</li><li>OSV</li></ul>
-<p class="actions"><a href="https://github.com/Raghava-Gatadi/automation-scripts">Source code</a></p>
-</div>
-</article>
-<article class="project">
-<div class="panel ink">
-<p class="panel-title">merged upstream</p>
-<ul class="prs">
-<li><a href="https://github.com/gittuf/gittuf/pull/440"><b>#440</b> Git compatibility <span>Sep 2024</span></a></li>
-<li><a href="https://github.com/gittuf/gittuf/pull/507"><b>#507</b> Windows display test <span>Sep 2024</span></a></li>
-<li><a href="https://github.com/gittuf/gittuf/pull/538"><b>#538</b> Signed-commit testing <span>Jan 2025</span></a></li>
+<section class="page-intro wrap">
+<p class="eyebrow">The workbench</p>
+<h1>Good questions.<br><em>Concrete work.</em>
+</h1>
+<p>Tools I build, projects I work through, and contributions made with others.</p>
+</section>
+<section class="wrap page-section">
+<div class="work-grid">
+<article class="work-card featured" data-project-card="appsec"><a class="work-cover cover-appsec" href="../projects/appsec-assistant.html" aria-label="AppSec Assistant"><img src="../assets/illustrations/source-review.svg" alt="Illustrated Python source file connected to an evidence-based review queue." width="760" height="480" loading="lazy"><span class="cover-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg> Explore the work</span></a>
+<div class="work-copy">
+<p class="eyebrow">Source review tooling</p>
+<h3><a href="../projects/appsec-assistant.html">AppSec Assistant</a>
+</h3>
+<p>A better starting point for manual code review. Follow request input through Python helpers, keep the evidence, and decide where to look next.</p>
+<ul class="tags">
+<li>Python AST</li>
+<li>Static analysis</li>
+<li>SARIF</li>
 </ul>
+<div class="work-actions"><a class="text-link" href="../projects/appsec-assistant.html">Explore the case study</a><button class="peek-button js-only" data-project="appsec"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg> Quick look</button>
 </div>
-<div class="project-text">
-<h3><a href="../posts/gittuf-research-project.html">gittuf contributions</a></h3>
-<p>Collaborative work on an open-source project that adds security policy to Git, started during my NYU Secure Systems Lab internship.</p>
-<ul class="chips"><li>Go</li><li>Git</li><li>Supply chain</li></ul>
-<p class="actions"><a href="../posts/gittuf-research-project.html">Contribution notes</a></p>
 </div>
 </article>
-<h2>Cloud labs and research</h2>
-<ul class="cards">
-<li class="card sun"><a href="../posts/aws-security-monitoring.html"><span class="kicker">Cloud security</span><strong>Detecting an AWS attack with CloudTrail</strong><span class="desc">Six Splunk detections on the Invictus IR red-team dataset.</span><span class="when">Jan 2026</span></a></li>
-<li class="card sun"><a href="../posts/aws-breach-timeline.html"><span class="kicker">Cloud security</span><strong>Reconstructing a 48-minute AWS breach</strong><span class="desc">A simulated incident, traced through CloudTrail logs.</span><span class="when">Dec 2025</span></a></li>
-<li class="card sun"><a href="../posts/hipaa-compliance-audit.html"><span class="kicker">Cloud security</span><strong>Reviewing cloud infrastructure for risk</strong><span class="desc">A course audit of AWS templates against HIPAA and CIS.</span><span class="when">Nov 2025</span></a></li>
-<li class="card sun"><a href="../posts/operation-broken-bridge.html"><span class="kicker">Cloud security</span><strong>Operation Broken Bridge</strong><span class="desc">A multi-cloud connectivity and IAM exercise.</span><span class="when">Oct 2025</span></a></li>
-<li class="card sun"><a href="../posts/ec2-ssrf-imds.html"><span class="kicker">Cloud security</span><strong>When an application bug reaches the cloud</strong><span class="desc">SSRF to EC2 metadata, IAM, S3 and Lambda in CloudGoat.</span><span class="when">Sep 2025</span></a></li>
-<li class="card line"><a href="../posts/iot-federated-learning.html"><span class="kicker">Research</span><strong>IoT intrusion detection with federated learning</strong><span class="desc">Autoencoder anomaly detection and adversarial robustness.</span><span class="when">May 2025</span></a></li>
-<li class="card line"><a href="../posts/puf-iot-authentication.html"><span class="kicker">Research</span><strong>PUF-based authentication for IoT WiFi</strong><span class="desc">A lightweight protocol against spoofing and replay.</span><span class="when">Dec 2024</span></a></li>
+<article class="work-card " data-project-card="automation"><a class="work-cover cover-automation" href="https://github.com/Raghava-Gatadi/automation-scripts" aria-label="Small tools. Useful answers."><img src="../assets/illustrations/automation-kit.svg" alt="Illustrated command-line security toolkit with HTTP, secret-pattern, and dependency checks." width="760" height="480" loading="lazy"><span class="cover-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg> Explore the work</span></a>
+<div class="work-copy">
+<p class="eyebrow">Practical security automation</p>
+<h3><a href="https://github.com/Raghava-Gatadi/automation-scripts">Small tools. Useful answers.</a>
+</h3>
+<p>A growing Python toolkit for HTTP/TLS configuration, secret patterns, dependency advisories, DNS records, and exposure triage.</p>
+<ul class="tags">
+<li>Python</li>
+<li>HTTP / TLS</li>
+<li>OSV</li>
 </ul>
+<div class="work-actions"><a class="text-link" href="https://github.com/Raghava-Gatadi/automation-scripts">Open the toolkit</a><button class="peek-button js-only" data-project="automation"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg> Quick look</button>
 </div>
+</div>
+</article>
+<article class="work-card " data-project-card="gittuf"><a class="work-cover cover-gittuf" href="../posts/gittuf-research-project.html" aria-label="Trust, built into the workflow."><img src="../assets/illustrations/git-trust.svg" alt="Illustrated Git branch graph linked to security policy metadata and the Reference State Log." width="760" height="480" loading="lazy"><span class="cover-label"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg> Explore the work</span></a>
+<div class="work-copy">
+<p class="eyebrow">Collaborative open-source work</p>
+<h3><a href="../posts/gittuf-research-project.html">Trust, built into the workflow.</a>
+</h3>
+<p>Contributions to gittuf: familiar Git commands, security policy metadata, signed-commit testing, and a focused Windows test fix.</p>
+<ul class="tags">
+<li>Go</li>
+<li>Git</li>
+<li>Software supply chain</li>
+</ul>
+<div class="work-actions"><a class="text-link" href="../posts/gittuf-research-project.html">Read the contribution notes</a><button class="peek-button js-only" data-project="gittuf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg> Quick look</button>
+</div>
+</div>
+</article>
+</div>
+<div class="section-heading subsection-heading">
+<div>
+<p class="eyebrow">The wider picture</p>
+<h2>Cloud labs &amp; research</h2>
+<p class="section-intro">Controlled investigations and academic projects.</p>
+</div>
+</div>
+<div class="note-grid">
+<article class="note-card"><a href="../posts/aws-security-monitoring.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/automation-kit.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Cloud security</span><span>Jan 2026</span>
+</div>
+<h3>Detecting an AWS attack with CloudTrail</h3>
+<p>Six Splunk detections on the Invictus IR red-team dataset.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card"><a href="../posts/aws-breach-timeline.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/automation-kit.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Cloud security</span><span>Dec 2025</span>
+</div>
+<h3>Reconstructing a 48-minute AWS breach</h3>
+<p>A simulated incident, traced through CloudTrail logs.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card"><a href="../posts/hipaa-compliance-audit.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/automation-kit.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Cloud security</span><span>Nov 2025</span>
+</div>
+<h3>Reviewing cloud infrastructure for risk</h3>
+<p>A course audit of AWS templates against HIPAA and CIS.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card"><a href="../posts/operation-broken-bridge.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/automation-kit.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Cloud security</span><span>Oct 2025</span>
+</div>
+<h3>Operation Broken Bridge</h3>
+<p>A multi-cloud connectivity and IAM exercise.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card"><a href="../posts/ec2-ssrf-imds.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/automation-kit.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Cloud security</span><span>Sep 2025</span>
+</div>
+<h3>When an application bug reaches the cloud</h3>
+<p>SSRF to EC2 metadata, IAM, S3 and Lambda in CloudGoat.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card"><a href="../posts/iot-federated-learning.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/source-review.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Research</span><span>May 2025</span>
+</div>
+<h3>IoT intrusion detection with federated learning</h3>
+<p>Autoencoder anomaly detection and adversarial robustness.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card"><a href="../posts/puf-iot-authentication.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/source-review.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Research</span><span>Dec 2024</span>
+</div>
+<h3>PUF-based authentication for IoT WiFi</h3>
+<p>A lightweight protocol against spoofing and replay.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+</div>
+</section>
 </main>
 <footer class="site-footer">
-<p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
-<p>© 2026 Raghava Gatadi</p>
+<div class="wrap footer-top"><a class="footer-signature" href="../index.html">Raghava Gatadi<span>Curiosity is part of the job.</span></a>
+<div class="footer-links"><a href="https://github.com/Raghava-Gatadi">GitHub</a><a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a><a href="../pages/certifications.html">Credentials</a><a class="" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+</div>
+</div>
+<div class="wrap footer-bottom"><span>© 2026 Raghava Gatadi</span><span>Made to be explored. Hosted on GitHub Pages.</span><a href="#top">Back to top</a>
+</div>
 </footer>
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
+<div class="dialog-top">
+<h2 id="search-title">Where shall we look?</h2><button class="icon-button" data-close-dialog aria-label="Close search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div><label class="search-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Search projects, notes, and pages</span><input type="search" id="site-search-input" placeholder="Try source review, AWS, or authentication…" autocomplete="off"></label>
+<p class="search-status" id="site-search-status" role="status" aria-live="polite">
+</p>
+<ul class="search-results" id="site-search-results">
+</ul>
+<p class="dialog-hint">Type to filter. Use Tab or the arrow keys to explore. Esc closes.</p>
+</dialog>
+<dialog class="project-dialog" id="project-peek" aria-labelledby="peek-title">
+<div class="dialog-top">
+<p class="eyebrow" id="peek-category">Project notes</p><button class="icon-button" data-close-dialog aria-label="Close project preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<h2 id="peek-title">
+</h2>
+<p id="peek-description">
+</p>
+<ul id="peek-highlights">
+</ul>
+<div class="peek-scope" id="peek-scope">
+</div><a class="button primary" id="peek-link" href="../projects/appsec-assistant.html">Read the case study</a>
+</dialog>
 </body>
 </html>

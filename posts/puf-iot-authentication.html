@@ -1,31 +1,47 @@
-<!DOCTYPE html>
-<html id="top" lang="en">
+<!doctype html>
+<html lang="en" id="top">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PUF-Based Lightweight Authentication for IoT WiFi Networks | Raghava Gatadi</title>
-<meta content="Designing a lightweight authentication protocol using Physically Unclonable Functions (PUFs) to secure resource-constrained IoT devices against MAC spoofing and replay attacks." name="description"/>
-<meta content="#ffffff" name="theme-color"/>
-<meta content="light" name="color-scheme"/>
-<meta content="strict-origin-when-cross-origin" name="referrer"/>
-<meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" http-equiv="Content-Security-Policy"/>
-<link href="https://raghava-gatadi.github.io/Portfolio/posts/puf-iot-authentication.html" rel="canonical"/>
-<meta content="article" property="og:type"/>
-<meta content="PUF-Based Lightweight Authentication for IoT WiFi Networks | Raghava Gatadi" property="og:title"/>
-<meta content="Designing a lightweight authentication protocol using Physically Unclonable Functions (PUFs) to secure resource-constrained IoT devices against MAC spoofing and replay attacks." property="og:description"/>
-<meta content="https://raghava-gatadi.github.io/Portfolio/posts/puf-iot-authentication.html" property="og:url"/>
-<meta content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.png" property="og:image"/>
-<meta content="Raghava Gatadi — Application Security Engineer" property="og:image:alt"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/css/site.css" rel="stylesheet"/>
+<meta name="description" content="Designing a lightweight authentication protocol using Physically Unclonable Functions (PUFs) to secure resource-constrained IoT devices against MAC spoofing and replay attacks.">
+<meta name="theme-color" content="#f6f7f9">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="https://raghava-gatadi.github.io/Portfolio/posts/puf-iot-authentication.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PUF-Based Lightweight Authentication for IoT WiFi Networks | Raghava Gatadi">
+<meta property="og:description" content="Designing a lightweight authentication protocol using Physically Unclonable Functions (PUFs) to secure resource-constrained IoT devices against MAC spoofing and replay attacks.">
+<meta property="og:url" content="https://raghava-gatadi.github.io/Portfolio/posts/puf-iot-authentication.html">
+<meta property="og:image" content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.jpg">
+<meta property="og:image:alt" content="Raghava Gatadi — Application Security Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=workbench">
+<script src="../assets/js/content.js?v=workbench" defer>
+</script>
+<script src="../assets/js/site.js?v=workbench" defer>
+</script>
 </head>
-<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<body class="article-page" data-base="../"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="site-name" href="../index.html">Raghava Gatadi</a>
-<nav aria-label="Main navigation"><a href="../pages/projects.html">Projects</a><a href="../pages/writing.html" aria-current="page">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
+<div class="wrap nav-wrap">
+<a class="brand" href="../index.html" aria-label="Raghava Gatadi home"><span class="brand-glyph" aria-hidden="true">{<i>·</i>}</span><span>Raghava<span class="brand-period">.</span></span></a>
+<nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html" aria-current="page">Notes</a><a href="../index.html#about">About</a>
+</nav>
+<div class="nav-actions"><button class="search-trigger js-only" data-open-search aria-label="Search the portfolio"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>/</kbd></button><a class="nav-contact" href="../pages/contact.html">Let’s talk</a>
+<details class="mobile-menu">
+<summary aria-label="Navigation menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</summary>
+<nav aria-label="Mobile navigation"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html" aria-current="page">Notes</a><a href="../index.html#about">About</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a>
+</nav>
+</details>
+</div>
+</div>
 </header>
-<main tabindex="-1" class="article-main" id="main"><a class="back-link" href="../pages/writing.html">← All writing</a>
+<main class="article-main wrap" id="main" tabindex="-1"><a class="back-link" href="../pages/writing.html">← All writing</a>
 <header class="mb-12">
 <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-8">
         PUF-Based IoT Security: Building Lightweight Authentication for WiFi Networks
@@ -36,6 +52,29 @@
 <div class="highlight-box">
 <p class="text-lg"><strong>Undergraduate Minor Project:</strong> This research was conducted during my final year of undergraduate studies. The project focused on designing a lightweight authentication protocol using Physically Unclonable Functions (PUFs) to secure IoT devices connecting to WiFi networks—addressing the critical gap between security requirements and resource constraints.</p>
 </div>
+<details class="article-toc">
+<summary>Inside this note</summary>
+<ul>
+<li><a href="#section-1">The IoT Security Problem</a>
+</li>
+<li><a href="#section-2">Protocol Design: Three-Phase Authentication</a>
+</li>
+<li><a href="#section-3">Security Analysis: Why This Works</a>
+</li>
+<li><a href="#section-4">Performance Evaluation</a>
+</li>
+<li><a href="#section-5">Key Features &amp; Innovations</a>
+</li>
+<li><a href="#section-6">Challenges &amp; Limitations</a>
+</li>
+<li><a href="#section-7">Comparison with Existing Work</a>
+</li>
+<li><a href="#section-8">Lessons Learned</a>
+</li>
+<li><a href="#section-9">Real-World Applications</a>
+</li>
+</ul>
+</details>
 <article class="prose text-gray-400">
 <p>
         The Internet of Things is exploding—over 12 billion devices connected today, with projections reaching 30+ billion by 2030. But here's the problem: most IoT devices are severely resource-constrained, making traditional cryptographic authentication impractical.
@@ -54,7 +93,7 @@
 <div class="text-gray-500 text-xs uppercase mt-2 tracking-widest">Challenge-Response Pairs</div>
 </div>
 </div>
-<h2>The IoT Security Problem</h2>
+<h2 id="section-1">The IoT Security Problem</h2>
 <p>
         IoT devices face a fundamental security paradox: they need robust protection but lack the computational power, memory, and energy budgets for traditional security measures. This creates multiple attack vectors:
       </p>
@@ -82,7 +121,7 @@
 <div class="highlight-box">
 <p class="mb-0"><strong>What is a PUF?</strong> Think of it as a hardware fingerprint. Just as no two human fingerprints are identical, no two PUFs produce the same response to a given challenge—even if manufactured identically. This makes them ideal for device authentication without storing sensitive keys.</p>
 </div>
-<h2>Protocol Design: Three-Phase Authentication</h2>
+<h2 id="section-2">Protocol Design: Three-Phase Authentication</h2>
 <p>
         Our protocol consists of three distinct phases, each serving a specific security function while minimizing computational overhead.
       </p>
@@ -164,7 +203,7 @@ R_prime_1 = R_new_1 XOR nonce_prime
 H_pi = Hash(R_new_1 || R_new_2 || R_new_3 || nonce_prime)</pre>
 </div>
 </div>
-<h2>Security Analysis: Why This Works</h2>
+<h2 id="section-3">Security Analysis: Why This Works</h2>
 <p>
         The protocol's security rests on several cryptographic principles, each addressing specific attack vectors identified in IoT WiFi networks.
       </p>
@@ -217,7 +256,7 @@ H_pi = Hash(R_new_1 || R_new_2 || R_new_3 || nonce_prime)</pre>
 </tr>
 </tbody>
 </table>
-<h2>Performance Evaluation</h2>
+<h2 id="section-4">Performance Evaluation</h2>
 <p>
         One of the primary design goals was minimizing computational and storage overhead for resource-constrained IoT devices.
       </p>
@@ -243,7 +282,7 @@ H_pi = Hash(R_new_1 || R_new_2 || R_new_3 || nonce_prime)</pre>
 <p class="text-xs text-gray-500">For n=64 or 128 bits, brute-force becomes computationally infeasible</p>
 </div>
 </div>
-<h2>Key Features &amp; Innovations</h2>
+<h2 id="section-5">Key Features &amp; Innovations</h2>
 <div class="space-y-6 my-8">
 <div class="border-l-2 border-emerald-500 pl-6">
 <h3 class="text-white font-bold mb-2">1. Hardware-Based Uniqueness</h3>
@@ -262,7 +301,7 @@ H_pi = Hash(R_new_1 || R_new_2 || R_new_3 || nonce_prime)</pre>
 <p class="mb-0">Physical tampering alters the PUF's response pattern, immediately invalidating authentication capability.</p>
 </div>
 </div>
-<h2>Challenges &amp; Limitations</h2>
+<h2 id="section-6">Challenges &amp; Limitations</h2>
 <p>
         No security solution is perfect. During this research, we identified several practical challenges:
       </p>
@@ -278,7 +317,7 @@ H_pi = Hash(R_new_1 || R_new_2 || R_new_3 || nonce_prime)</pre>
 <h4 class="text-white font-bold mb-2">Scalability Concerns</h4>
 <p class="mb-0">Routers must store CRPs for each enrolled device. In large IoT deployments, this creates database management challenges.</p>
 </div>
-<h2>Comparison with Existing Work</h2>
+<h2 id="section-7">Comparison with Existing Work</h2>
 <p>
         Our protocol builds upon and improves existing PUF-based authentication approaches:
       </p>
@@ -318,7 +357,7 @@ H_pi = Hash(R_new_1 || R_new_2 || R_new_3 || nonce_prime)</pre>
 </tr>
 </tbody>
 </table>
-<h2>Lessons Learned</h2>
+<h2 id="section-8">Lessons Learned</h2>
 <div class="space-y-6 my-8">
 <div class="border-l-2 border-indigo-500 pl-6">
 <h3 class="text-white font-bold mb-2">1. Security Must Match Constraints</h3>
@@ -337,7 +376,7 @@ H_pi = Hash(R_new_1 || R_new_2 || R_new_3 || nonce_prime)</pre>
 <p class="mb-0">Writing the research paper forced clarity in thinking. Every security claim needed cryptographic justification.</p>
 </div>
 </div>
-<h2>Real-World Applications</h2>
+<h2 id="section-9">Real-World Applications</h2>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-8">
 <div class="stat-card">
 <h4 class="text-white font-bold mb-2">Industrial IoT (IIoT)</h4>
@@ -379,8 +418,35 @@ H_pi = Hash(R_new_1 || R_new_2 || R_new_3 || nonce_prime)</pre>
 </div>
 </main>
 <footer class="site-footer">
-<p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
-<p>© 2026 Raghava Gatadi</p>
+<div class="wrap footer-top"><a class="footer-signature" href="../index.html">Raghava Gatadi<span>Curiosity is part of the job.</span></a>
+<div class="footer-links"><a href="https://github.com/Raghava-Gatadi">GitHub</a><a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a><a href="../pages/certifications.html">Credentials</a><a class="" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+</div>
+</div>
+<div class="wrap footer-bottom"><span>© 2026 Raghava Gatadi</span><span>Made to be explored. Hosted on GitHub Pages.</span><a href="#top">Back to top</a>
+</div>
 </footer>
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
+<div class="dialog-top">
+<h2 id="search-title">Where shall we look?</h2><button class="icon-button" data-close-dialog aria-label="Close search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div><label class="search-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Search projects, notes, and pages</span><input type="search" id="site-search-input" placeholder="Try source review, AWS, or authentication…" autocomplete="off"></label>
+<p class="search-status" id="site-search-status" role="status" aria-live="polite">
+</p>
+<ul class="search-results" id="site-search-results">
+</ul>
+<p class="dialog-hint">Type to filter. Use Tab or the arrow keys to explore. Esc closes.</p>
+</dialog>
+<dialog class="project-dialog" id="project-peek" aria-labelledby="peek-title">
+<div class="dialog-top">
+<p class="eyebrow" id="peek-category">Project notes</p><button class="icon-button" data-close-dialog aria-label="Close project preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<h2 id="peek-title">
+</h2>
+<p id="peek-description">
+</p>
+<ul id="peek-highlights">
+</ul>
+<div class="peek-scope" id="peek-scope">
+</div><a class="button primary" id="peek-link" href="../projects/appsec-assistant.html">Read the case study</a>
+</dialog>
 </body>
 </html>

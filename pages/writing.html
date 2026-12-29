@@ -3,60 +3,215 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Writing | Raghava Gatadi</title>
-<meta name="description" content="Security writing by Raghava Gatadi: application security, supply-chain contributions, cloud labs, and research.">
-<meta name="theme-color" content="#ffffff">
+<title>Field Notes | Raghava Gatadi</title>
+<meta name="description" content="Security field notes by Raghava Gatadi: application security, cloud labs, software supply-chain work, and research.">
+<meta name="theme-color" content="#f6f7f9">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="canonical" href="https://raghava-gatadi.github.io/Portfolio/pages/writing.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Writing | Raghava Gatadi">
-<meta property="og:description" content="Security writing by Raghava Gatadi: application security, supply-chain contributions, cloud labs, and research.">
+<meta property="og:title" content="Field Notes | Raghava Gatadi">
+<meta property="og:description" content="Security field notes by Raghava Gatadi: application security, cloud labs, software supply-chain work, and research.">
 <meta property="og:url" content="https://raghava-gatadi.github.io/Portfolio/pages/writing.html">
-<meta property="og:image" content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.png">
+<meta property="og:image" content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.jpg">
 <meta property="og:image:alt" content="Raghava Gatadi — Application Security Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/Sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=workbench">
+<script src="../assets/js/content.js?v=workbench" defer>
+</script>
+<script src="../assets/js/site.js?v=workbench" defer>
+</script>
 </head>
-<body class=""><a class="skip-link" href="#main">Skip to content</a>
+<body class="" data-base="../"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="site-name" href="../index.html">Raghava Gatadi</a>
-<nav aria-label="Main navigation"><a href="../pages/projects.html">Projects</a><a href="../pages/writing.html" aria-current="page">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
+<div class="wrap nav-wrap">
+<a class="brand" href="../index.html" aria-label="Raghava Gatadi home"><span class="brand-glyph" aria-hidden="true">{<i>·</i>}</span><span>Raghava<span class="brand-period">.</span></span></a>
+<nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html" aria-current="page">Notes</a><a href="../index.html#about">About</a>
+</nav>
+<div class="nav-actions"><button class="search-trigger js-only" data-open-search aria-label="Search the portfolio"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>/</kbd></button><a class="nav-contact" href="../pages/contact.html">Let’s talk</a>
+<details class="mobile-menu">
+<summary aria-label="Navigation menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</summary>
+<nav aria-label="Mobile navigation"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html" aria-current="page">Notes</a><a href="../index.html#about">About</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a>
+</nav>
+</details>
+</div>
+</div>
 </header>
 <main id="main" tabindex="-1">
-<div class="page-banner"><div class="wrap"><h1>Writing</h1><p>Things I worked through and wrote down. Most come from labs and coursework, not production systems.</p></div></div>
-<div class="wrap page-body">
-<h2>Application security</h2>
-<ul class="cards">
-<li class="card blue"><a href="../posts/access-control-vulnerabilities.html"><span class="kicker">Application security</span><strong>Access control: beyond the login screen</strong><span class="desc">IDOR, privilege escalation and testing authorization on the server.</span><span class="when">Mar 2026</span></a></li>
-<li class="card blue"><a href="../posts/sql-injection-vulnerabilities.html"><span class="kicker">Application security</span><strong>SQL injection: from input to query</strong><span class="desc">UNION, Boolean and time-based techniques, and how to stop them.</span><span class="when">Mar 2026</span></a></li>
-<li class="card blue"><a href="../posts/authentication-vulnerabilities.html"><span class="kicker">Application security</span><strong>Where authentication breaks</strong><span class="desc">Enumeration, password resets, sessions and MFA logic.</span><span class="when">Mar 2026</span></a></li>
-</ul>
-<h2>Cloud security</h2>
-<ul class="cards">
-<li class="card sun"><a href="../posts/aws-security-monitoring.html"><span class="kicker">Cloud security</span><strong>Detecting an AWS attack with CloudTrail</strong><span class="desc">Six Splunk detections on the Invictus IR red-team dataset.</span><span class="when">Jan 2026</span></a></li>
-<li class="card sun"><a href="../posts/aws-breach-timeline.html"><span class="kicker">Cloud security</span><strong>Reconstructing a 48-minute AWS breach</strong><span class="desc">A simulated incident, traced through CloudTrail logs.</span><span class="when">Dec 2025</span></a></li>
-<li class="card sun"><a href="../posts/hipaa-compliance-audit.html"><span class="kicker">Cloud security</span><strong>Reviewing cloud infrastructure for risk</strong><span class="desc">A course audit of AWS templates against HIPAA and CIS.</span><span class="when">Nov 2025</span></a></li>
-<li class="card sun"><a href="../posts/operation-broken-bridge.html"><span class="kicker">Cloud security</span><strong>Operation Broken Bridge</strong><span class="desc">A multi-cloud connectivity and IAM exercise.</span><span class="when">Oct 2025</span></a></li>
-<li class="card sun"><a href="../posts/ec2-ssrf-imds.html"><span class="kicker">Cloud security</span><strong>When an application bug reaches the cloud</strong><span class="desc">SSRF to EC2 metadata, IAM, S3 and Lambda in CloudGoat.</span><span class="when">Sep 2025</span></a></li>
-</ul>
-<h2>AI and supply chain</h2>
-<ul class="cards">
-<li class="card ink"><a href="../posts/gandalf-prompt-injection.html"><span class="kicker">AI and supply chain</span><strong>Breaking Gandalf, a prompt injection challenge</strong><span class="desc">All 8 levels of Lakera’s challenge.</span><span class="when">Feb 2026</span></a></li>
-<li class="card ink"><a href="../posts/gittuf-research-project.html"><span class="kicker">AI and supply chain</span><strong>Contributing to trust in Git workflows</strong><span class="desc">My work on gittuf, with links to the merged pull requests.</span><span class="when">Aug 2024</span></a></li>
-</ul>
-<h2>Research</h2>
-<ul class="cards">
-<li class="card line"><a href="../posts/iot-federated-learning.html"><span class="kicker">Research</span><strong>IoT intrusion detection with federated learning</strong><span class="desc">Autoencoder anomaly detection and adversarial robustness.</span><span class="when">May 2025</span></a></li>
-<li class="card line"><a href="../posts/puf-iot-authentication.html"><span class="kicker">Research</span><strong>PUF-based authentication for IoT WiFi</strong><span class="desc">A lightweight protocol against spoofing and replay.</span><span class="when">Dec 2024</span></a></li>
-</ul>
+<section class="page-intro wrap">
+<p class="eyebrow">The notebook</p>
+<h1>Follow the details.<br><em>Keep the notes.</em>
+</h1>
+<p>Application security, cloud investigations, and research. Most notes come from labs and coursework; contribution writeups link to upstream evidence.</p>
+</section>
+<section class="wrap page-section">
+<div class="archive-controls js-only"><label class="archive-search-label" for="notes-search">Find something interesting</label>
+<div class="archive-search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="notes-search" type="search" placeholder="Search a topic, title, or tool…" autocomplete="off">
 </div>
+<div class="topic-filters" role="group" aria-label="Filter notes by topic"><button type="button" class="topic-filter" data-note-filter="All" aria-pressed="true">All</button><button type="button" class="topic-filter" data-note-filter="Application security" aria-pressed="false">Application security</button><button type="button" class="topic-filter" data-note-filter="Cloud security" aria-pressed="false">Cloud security</button><button type="button" class="topic-filter" data-note-filter="Supply chain" aria-pressed="false">Supply chain</button><button type="button" class="topic-filter" data-note-filter="AI security" aria-pressed="false">AI security</button><button type="button" class="topic-filter" data-note-filter="Research" aria-pressed="false">Research</button>
+</div>
+<p class="archive-count" data-notes-count role="status" aria-live="polite">
+</p>
+</div>
+<div class="note-grid archive-grid">
+<article class="note-card" data-note-item data-category="Application security"><a href="../posts/access-control-vulnerabilities.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/access-notes.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Application security</span><span>Mar 2026</span>
+</div>
+<h3>Access control: beyond the login screen</h3>
+<p>IDOR, privilege escalation and testing authorization on the server.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="Application security"><a href="../posts/sql-injection-vulnerabilities.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/query-notes.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Application security</span><span>Mar 2026</span>
+</div>
+<h3>SQL injection: from input to query</h3>
+<p>UNION, Boolean and time-based techniques, and how to stop them.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="Application security"><a href="../posts/authentication-vulnerabilities.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/auth-notes.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Application security</span><span>Mar 2026</span>
+</div>
+<h3>Where authentication breaks</h3>
+<p>Enumeration, password resets, sessions and MFA logic.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="Cloud security"><a href="../posts/aws-security-monitoring.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/automation-kit.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Cloud security</span><span>Jan 2026</span>
+</div>
+<h3>Detecting an AWS attack with CloudTrail</h3>
+<p>Six Splunk detections on the Invictus IR red-team dataset.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="Cloud security"><a href="../posts/aws-breach-timeline.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/automation-kit.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Cloud security</span><span>Dec 2025</span>
+</div>
+<h3>Reconstructing a 48-minute AWS breach</h3>
+<p>A simulated incident, traced through CloudTrail logs.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="Cloud security"><a href="../posts/hipaa-compliance-audit.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/automation-kit.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Cloud security</span><span>Nov 2025</span>
+</div>
+<h3>Reviewing cloud infrastructure for risk</h3>
+<p>A course audit of AWS templates against HIPAA and CIS.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="Cloud security"><a href="../posts/operation-broken-bridge.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/automation-kit.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Cloud security</span><span>Oct 2025</span>
+</div>
+<h3>Operation Broken Bridge</h3>
+<p>A multi-cloud connectivity and IAM exercise.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="Cloud security"><a href="../posts/ec2-ssrf-imds.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/automation-kit.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Cloud security</span><span>Sep 2025</span>
+</div>
+<h3>When an application bug reaches the cloud</h3>
+<p>SSRF to EC2 metadata, IAM, S3 and Lambda in CloudGoat.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="AI security"><a href="../posts/gandalf-prompt-injection.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/source-review.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>AI security</span><span>Feb 2026</span>
+</div>
+<h3>Breaking Gandalf, a prompt injection challenge</h3>
+<p>All 8 levels of Lakera’s challenge.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="Supply chain"><a href="../posts/gittuf-research-project.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/git-trust.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Supply chain</span><span>Aug 2024</span>
+</div>
+<h3>Contributing to trust in Git workflows</h3>
+<p>My work on gittuf, with links to the merged pull requests.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="Research"><a href="../posts/iot-federated-learning.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/source-review.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Research</span><span>May 2025</span>
+</div>
+<h3>IoT intrusion detection with federated learning</h3>
+<p>Autoencoder anomaly detection and adversarial robustness.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+<article class="note-card" data-note-item data-category="Research"><a href="../posts/puf-iot-authentication.html" class="note-card-link">
+<div class="note-cover"><img src="../assets/illustrations/source-review.svg" alt="" width="760" height="480" loading="lazy">
+</div>
+<div class="note-copy">
+<div class="note-meta"><span>Research</span><span>Dec 2024</span>
+</div>
+<h3>PUF-based authentication for IoT WiFi</h3>
+<p>A lightweight protocol against spoofing and replay.</p><span class="note-read">Read the note</span>
+</div></a>
+</article>
+</div>
+<p class="empty-state" data-notes-empty hidden>No notes match that search. Try a broader topic, or choose All.</p>
+</section>
 </main>
 <footer class="site-footer">
-<p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
-<p>© 2026 Raghava Gatadi</p>
+<div class="wrap footer-top"><a class="footer-signature" href="../index.html">Raghava Gatadi<span>Curiosity is part of the job.</span></a>
+<div class="footer-links"><a href="https://github.com/Raghava-Gatadi">GitHub</a><a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a><a href="../pages/certifications.html">Credentials</a><a class="" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+</div>
+</div>
+<div class="wrap footer-bottom"><span>© 2026 Raghava Gatadi</span><span>Made to be explored. Hosted on GitHub Pages.</span><a href="#top">Back to top</a>
+</div>
 </footer>
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
+<div class="dialog-top">
+<h2 id="search-title">Where shall we look?</h2><button class="icon-button" data-close-dialog aria-label="Close search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div><label class="search-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Search projects, notes, and pages</span><input type="search" id="site-search-input" placeholder="Try source review, AWS, or authentication…" autocomplete="off"></label>
+<p class="search-status" id="site-search-status" role="status" aria-live="polite">
+</p>
+<ul class="search-results" id="site-search-results">
+</ul>
+<p class="dialog-hint">Type to filter. Use Tab or the arrow keys to explore. Esc closes.</p>
+</dialog>
+<dialog class="project-dialog" id="project-peek" aria-labelledby="peek-title">
+<div class="dialog-top">
+<p class="eyebrow" id="peek-category">Project notes</p><button class="icon-button" data-close-dialog aria-label="Close project preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<h2 id="peek-title">
+</h2>
+<p id="peek-description">
+</p>
+<ul id="peek-highlights">
+</ul>
+<div class="peek-scope" id="peek-scope">
+</div><a class="button primary" id="peek-link" href="../projects/appsec-assistant.html">Read the case study</a>
+</dialog>
 </body>
 </html>
