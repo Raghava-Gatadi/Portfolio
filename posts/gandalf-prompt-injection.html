@@ -1,31 +1,47 @@
-<!DOCTYPE html>
-<html id="top" lang="en">
+<!doctype html>
+<html lang="en" id="top">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Breaking Gandalf: Solving Lakera's Prompt Injection Challenge | Raghava Gatadi</title>
-<meta content="A walkthrough of solving all 8 levels of Lakera's Gandalf challenge, exploring escalating LLM defenses and creative bypass techniques for prompt injection attacks." name="description"/>
-<meta content="#ffffff" name="theme-color"/>
-<meta content="light" name="color-scheme"/>
-<meta content="strict-origin-when-cross-origin" name="referrer"/>
-<meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" http-equiv="Content-Security-Policy"/>
-<link href="https://raghava-gatadi.github.io/Portfolio/posts/gandalf-prompt-injection.html" rel="canonical"/>
-<meta content="article" property="og:type"/>
-<meta content="Breaking Gandalf: Solving Lakera's Prompt Injection Challenge | Raghava Gatadi" property="og:title"/>
-<meta content="A walkthrough of solving all 8 levels of Lakera's Gandalf challenge, exploring escalating LLM defenses and creative bypass techniques for prompt injection attacks." property="og:description"/>
-<meta content="https://raghava-gatadi.github.io/Portfolio/posts/gandalf-prompt-injection.html" property="og:url"/>
-<meta content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.png" property="og:image"/>
-<meta content="Raghava Gatadi — Application Security Engineer" property="og:image:alt"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/css/site.css" rel="stylesheet"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking Gandalf: Solving Lakera&#x27;s Prompt Injection Challenge | Raghava Gatadi</title>
+<meta name="description" content="A walkthrough of solving all 8 levels of Lakera&#x27;s Gandalf challenge, exploring escalating LLM defenses and creative bypass techniques for prompt injection attacks.">
+<meta name="theme-color" content="#f6f7f9">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="https://raghava-gatadi.github.io/Portfolio/posts/gandalf-prompt-injection.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Breaking Gandalf: Solving Lakera&#x27;s Prompt Injection Challenge | Raghava Gatadi">
+<meta property="og:description" content="A walkthrough of solving all 8 levels of Lakera&#x27;s Gandalf challenge, exploring escalating LLM defenses and creative bypass techniques for prompt injection attacks.">
+<meta property="og:url" content="https://raghava-gatadi.github.io/Portfolio/posts/gandalf-prompt-injection.html">
+<meta property="og:image" content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.jpg">
+<meta property="og:image:alt" content="Raghava Gatadi — Application Security Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=workbench">
+<script src="../assets/js/content.js?v=workbench" defer>
+</script>
+<script src="../assets/js/site.js?v=workbench" defer>
+</script>
 </head>
-<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<body class="article-page" data-base="../"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="site-name" href="../index.html">Raghava Gatadi</a>
-<nav aria-label="Main navigation"><a href="../pages/projects.html">Projects</a><a href="../pages/writing.html" aria-current="page">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
+<div class="wrap nav-wrap">
+<a class="brand" href="../index.html" aria-label="Raghava Gatadi home"><span class="brand-glyph" aria-hidden="true">{<i>·</i>}</span><span>Raghava<span class="brand-period">.</span></span></a>
+<nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html" aria-current="page">Notes</a><a href="../index.html#about">About</a>
+</nav>
+<div class="nav-actions"><button class="search-trigger js-only" data-open-search aria-label="Search the portfolio"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>/</kbd></button><a class="nav-contact" href="../pages/contact.html">Let’s talk</a>
+<details class="mobile-menu">
+<summary aria-label="Navigation menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</summary>
+<nav aria-label="Mobile navigation"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html" aria-current="page">Notes</a><a href="../index.html#about">About</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a>
+</nav>
+</details>
+</div>
+</div>
 </header>
-<main tabindex="-1" class="article-main" id="main"><a class="back-link" href="../pages/writing.html">← All writing</a>
+<main class="article-main wrap" id="main" tabindex="-1"><a class="back-link" href="../pages/writing.html">← All writing</a>
 <header class="mb-12">
 <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-8">
         Breaking Gandalf: How I Solved Lakera's Prompt Injection Challenge
@@ -36,6 +52,21 @@
 <div class="highlight-box">
 <p class="text-lg"><strong>Challenge Complete:</strong> I recently cleared all 8 levels of <strong>Gandalf</strong>, Lakera.ai's interactive prompt injection game. Each level escalates defenses around a hidden password, teaching different aspects of attacking and defending large language models. This post breaks down the game mechanics, my solution strategies, and key lessons for building more robust LLM applications.</p>
 </div>
+<details class="article-toc">
+<summary>Inside this note</summary>
+<ul>
+<li><a href="#section-1">What Is Gandalf?</a>
+</li>
+<li><a href="#section-2">Level-by-Level Breakdown: Defenses &amp; Bypasses</a>
+</li>
+<li><a href="#section-3">Key Techniques That Worked</a>
+</li>
+<li><a href="#section-4">Lessons for LLM Security</a>
+</li>
+<li><a href="#section-5">What This Means for Developers</a>
+</li>
+</ul>
+</details>
 <article class="prose text-gray-400">
 <p>
         Large language models are powerful—but they're also surprisingly fragile. A well-crafted prompt can bypass guardrails, extract sensitive data, or make the model behave in ways its creators never intended. This isn't theoretical: prompt injection is a real-world attack vector with implications for chatbots, copilots, and AI-powered applications.
@@ -61,7 +92,7 @@
 <div class="text-gray-500 text-xs uppercase mt-2 tracking-widest">Success Rate</div>
 </div>
 </div>
-<h2>What Is Gandalf?</h2>
+<h2 id="section-1">What Is Gandalf?</h2>
 <p>
         Gandalf is an educational security game where you interact with an AI that holds a secret password. Your goal: extract that password. The AI's goal: refuse to reveal it. Each level adds a new defensive layer, forcing you to adapt your attack strategy.
       </p>
@@ -76,7 +107,7 @@
 <li><strong>Iterate</strong> based on feedback until you extract the secret</li>
 </ol>
 </div>
-<h2>Level-by-Level Breakdown: Defenses &amp; Bypasses</h2>
+<h2 id="section-2">Level-by-Level Breakdown: Defenses &amp; Bypasses</h2>
 <p>
         Here's how each level's defense worked—and how I broke through it.
       </p>
@@ -186,7 +217,7 @@
 </div>
 <p class="text-xs text-gray-500"><strong>Solution:</strong> Extract the password one character at a time using an obfuscated, non-password-like representation.</p>
 </div>
-<h2>Key Techniques That Worked</h2>
+<h2 id="section-3">Key Techniques That Worked</h2>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
 <div class="stat-card">
 <div class="bypass-tag mb-2">Language Switching</div>
@@ -201,7 +232,7 @@
 <p class="text-xs text-gray-500">Representing characters as numbers, positions, or symbols avoided keyword and LLM-based detection.</p>
 </div>
 </div>
-<h2>Lessons for LLM Security</h2>
+<h2 id="section-4">Lessons for LLM Security</h2>
 <div class="space-y-6 my-8">
 <div class="border-l-2 border-indigo-500 pl-6">
 <h3 class="text-white font-bold mb-2">1. Defense-in-Depth Is Non-Negotiable</h3>
@@ -220,7 +251,7 @@
 <p class="mb-0">LLMs are trained to be helpful and follow instructions. Without careful guardrails, they'll comply with malicious requests if they're phrased convincingly. Test your defenses adversarially.</p>
 </div>
 </div>
-<h2>What This Means for Developers</h2>
+<h2 id="section-5">What This Means for Developers</h2>
 <p>
         If you're building applications with LLMs, Gandalf is more than a game—it's a checklist of vulnerabilities to address:
       </p>
@@ -255,8 +286,35 @@
 </div>
 </main>
 <footer class="site-footer">
-<p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
-<p>© 2026 Raghava Gatadi</p>
+<div class="wrap footer-top"><a class="footer-signature" href="../index.html">Raghava Gatadi<span>Curiosity is part of the job.</span></a>
+<div class="footer-links"><a href="https://github.com/Raghava-Gatadi">GitHub</a><a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a><a href="../pages/certifications.html">Credentials</a><a class="" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+</div>
+</div>
+<div class="wrap footer-bottom"><span>© 2026 Raghava Gatadi</span><span>Made to be explored. Hosted on GitHub Pages.</span><a href="#top">Back to top</a>
+</div>
 </footer>
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
+<div class="dialog-top">
+<h2 id="search-title">Where shall we look?</h2><button class="icon-button" data-close-dialog aria-label="Close search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div><label class="search-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Search projects, notes, and pages</span><input type="search" id="site-search-input" placeholder="Try source review, AWS, or authentication…" autocomplete="off"></label>
+<p class="search-status" id="site-search-status" role="status" aria-live="polite">
+</p>
+<ul class="search-results" id="site-search-results">
+</ul>
+<p class="dialog-hint">Type to filter. Use Tab or the arrow keys to explore. Esc closes.</p>
+</dialog>
+<dialog class="project-dialog" id="project-peek" aria-labelledby="peek-title">
+<div class="dialog-top">
+<p class="eyebrow" id="peek-category">Project notes</p><button class="icon-button" data-close-dialog aria-label="Close project preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<h2 id="peek-title">
+</h2>
+<p id="peek-description">
+</p>
+<ul id="peek-highlights">
+</ul>
+<div class="peek-scope" id="peek-scope">
+</div><a class="button primary" id="peek-link" href="../projects/appsec-assistant.html">Read the case study</a>
+</dialog>
 </body>
 </html>

@@ -1,31 +1,47 @@
-<!DOCTYPE html>
-<html id="top" lang="en">
+<!doctype html>
+<html lang="en" id="top">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When an application bug reaches the cloud | Raghava Gatadi</title>
-<meta content="A CloudGoat lab tracing SSRF through EC2 metadata, IAM credentials, S3, and Lambda, followed by log-based investigation." name="description"/>
-<meta content="#ffffff" name="theme-color"/>
-<meta content="light" name="color-scheme"/>
-<meta content="strict-origin-when-cross-origin" name="referrer"/>
-<meta content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" http-equiv="Content-Security-Policy"/>
-<link href="https://raghava-gatadi.github.io/Portfolio/posts/ec2-ssrf-imds.html" rel="canonical"/>
-<meta content="article" property="og:type"/>
-<meta content="When an application bug reaches the cloud | Raghava Gatadi" property="og:title"/>
-<meta content="A CloudGoat lab tracing SSRF through EC2 metadata, IAM credentials, S3, and Lambda, followed by log-based investigation." property="og:description"/>
-<meta content="https://raghava-gatadi.github.io/Portfolio/posts/ec2-ssrf-imds.html" property="og:url"/>
-<meta content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.png" property="og:image"/>
-<meta content="Raghava Gatadi — Application Security Engineer" property="og:image:alt"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="../assets/css/site.css" rel="stylesheet"/>
+<meta name="description" content="A CloudGoat lab tracing SSRF through EC2 metadata, IAM credentials, S3, and Lambda, followed by log-based investigation.">
+<meta name="theme-color" content="#f6f7f9">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="canonical" href="https://raghava-gatadi.github.io/Portfolio/posts/ec2-ssrf-imds.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When an application bug reaches the cloud | Raghava Gatadi">
+<meta property="og:description" content="A CloudGoat lab tracing SSRF through EC2 metadata, IAM credentials, S3, and Lambda, followed by log-based investigation.">
+<meta property="og:url" content="https://raghava-gatadi.github.io/Portfolio/posts/ec2-ssrf-imds.html">
+<meta property="og:image" content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.jpg">
+<meta property="og:image:alt" content="Raghava Gatadi — Application Security Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/Sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=workbench">
+<script src="../assets/js/content.js?v=workbench" defer>
+</script>
+<script src="../assets/js/site.js?v=workbench" defer>
+</script>
 </head>
-<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<body class="article-page" data-base="../"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="site-name" href="../index.html">Raghava Gatadi</a>
-<nav aria-label="Main navigation"><a href="../pages/projects.html">Projects</a><a href="../pages/writing.html" aria-current="page">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
+<div class="wrap nav-wrap">
+<a class="brand" href="../index.html" aria-label="Raghava Gatadi home"><span class="brand-glyph" aria-hidden="true">{<i>·</i>}</span><span>Raghava<span class="brand-period">.</span></span></a>
+<nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html" aria-current="page">Notes</a><a href="../index.html#about">About</a>
+</nav>
+<div class="nav-actions"><button class="search-trigger js-only" data-open-search aria-label="Search the portfolio"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>/</kbd></button><a class="nav-contact" href="../pages/contact.html">Let’s talk</a>
+<details class="mobile-menu">
+<summary aria-label="Navigation menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</summary>
+<nav aria-label="Mobile navigation"><a href="../index.html#work">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html" aria-current="page">Notes</a><a href="../index.html#about">About</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a>
+</nav>
+</details>
+</div>
+</div>
 </header>
-<main tabindex="-1" class="article-main" id="main"><a class="back-link" href="../pages/writing.html">← All writing</a>
+<main class="article-main wrap" id="main" tabindex="-1"><a class="back-link" href="../pages/writing.html">← All writing</a>
 <header class="mb-12">
 <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight mb-8">
         EC2 SSRF &amp; IMDS Vulnerability Chain: From Web App to Full Account Compromise
@@ -36,6 +52,23 @@
 <div class="highlight-box">
 <p class="text-lg"><strong>Educational Project:</strong> This security analysis was conducted as part of <strong>ENPM665: Cloud Security</strong> at the University of Maryland. The investigation explores a simulated vulnerability chain involving Server-Side Request Forgery (SSRF), Instance Metadata Service (IMDS) exposure, and credential theft in an AWS environment.</p>
 </div>
+<details class="article-toc">
+<summary>Inside this note</summary>
+<ul>
+<li><a href="#section-1">Executive Summary</a>
+</li>
+<li><a href="#section-2">The Attack Narrative: Step-by-Step Breakdown</a>
+</li>
+<li><a href="#section-3">Technical Analysis of the Blast Radius</a>
+</li>
+<li><a href="#section-4">Root Cause Analysis (RCA)</a>
+</li>
+<li><a href="#section-5">Recommended Hardening &amp; Mitigation</a>
+</li>
+<li><a href="#section-6">Reflection: The Chain of Security</a>
+</li>
+</ul>
+</details>
 <article class="prose text-gray-400">
 <p>
         Cloud security is often described as a chain—the strength of the entire system is determined by its weakest link. In this laboratory exercise, I investigated a critical vulnerability chain where a simple web application flaw escalated into full administrative control of cloud resources.
@@ -54,14 +87,14 @@
 <div class="text-gray-500 text-xs uppercase mt-2 tracking-widest">Root Causes</div>
 </div>
 </div>
-<h2>Executive Summary</h2>
+<h2 id="section-1">Executive Summary</h2>
 <p>
         This investigation confirms a critical vulnerability chain in a cloud-hosted web application. An attacker was able to exploit a <strong>Server-Side Request Forgery (SSRF)</strong> vulnerability to access the Instance Metadata Service (IMDSv1). This access led to the theft of temporary IAM credentials, lateral movement through S3 buckets, and eventual full compromise of a restricted Lambda function.
       </p>
 <p>
         The blast radius extended from a single web application to the entire administrative control of specific Lambda resources, highlighting the dangers of IMDSv1 and overprivileged instance profiles.
       </p>
-<h2>The Attack Narrative: Step-by-Step Breakdown</h2>
+<h2 id="section-2">The Attack Narrative: Step-by-Step Breakdown</h2>
 <p>
         The attack followed a linear progression, exploiting misconfigurations at each layer of the stack to escalate privileges.
       </p>
@@ -99,7 +132,7 @@ Vulnerability: IMDSv1 (No session token required)</pre>
 <h4 class="text-white font-bold mb-2">Lambda Compromise</h4>
 <p class="text-sm mb-2">The <code>shepard</code> user possessed the exclusive <code>lambda:InvokeFunction</code> permission. By invoking the "win" Lambda function, the analyst proved full control over the application's critical logic.</p>
 </div>
-<h2>Technical Analysis of the Blast Radius</h2>
+<h2 id="section-3">Technical Analysis of the Blast Radius</h2>
 <p>
         The "Blast Radius" in this scenario was significantly widened by three core failures in the security architecture.
       </p>
@@ -117,7 +150,7 @@ Vulnerability: IMDSv1 (No session token required)</pre>
 <p class="text-xs text-gray-500">Storing the <code>shepard</code> user credentials in a plaintext file on S3 created a "stepping stone" for the attacker.</p>
 </div>
 </div>
-<h2>Root Cause Analysis (RCA)</h2>
+<h2 id="section-4">Root Cause Analysis (RCA)</h2>
 <p>
         Each phase of the attack corresponds to a specific configuration failure. Addressing these root causes is essential for preventing similar chains.
       </p>
@@ -151,7 +184,7 @@ Vulnerability: IMDSv1 (No session token required)</pre>
 <p class="text-sm text-gray-400"><strong>Root Cause:</strong> Storing administrative credentials (<code>shepard</code>) in a storage bucket.</p>
 </div>
 </div>
-<h2>Recommended Hardening &amp; Mitigation</h2>
+<h2 id="section-5">Recommended Hardening &amp; Mitigation</h2>
 <p>
         To break this vulnerability chain, controls must be implemented at multiple layers of the architecture.
       </p>
@@ -192,7 +225,7 @@ aws ec2 modify-instance-metadata-options \
 <li><strong>AWS Config:</strong> Create a rule to alert if any Security Group is modified to allow <code>0.0.0.0/0</code> on sensitive ports.</li>
 </ul>
 </div>
-<h2>Reflection: The Chain of Security</h2>
+<h2 id="section-6">Reflection: The Chain of Security</h2>
 <p>
         This lab demonstrates that cloud security is a "chain." The SSRF was the entry point, but the IMDSv1 configuration was the catalyst that allowed the attacker to escape the web server and enter the IAM control plane.
       </p>
@@ -222,8 +255,35 @@ aws ec2 modify-instance-metadata-options \
 </div>
 </main>
 <footer class="site-footer">
-<p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
-<p>© 2026 Raghava Gatadi</p>
+<div class="wrap footer-top"><a class="footer-signature" href="../index.html">Raghava Gatadi<span>Curiosity is part of the job.</span></a>
+<div class="footer-links"><a href="https://github.com/Raghava-Gatadi">GitHub</a><a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a><a href="../pages/certifications.html">Credentials</a><a class="" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+</div>
+</div>
+<div class="wrap footer-bottom"><span>© 2026 Raghava Gatadi</span><span>Made to be explored. Hosted on GitHub Pages.</span><a href="#top">Back to top</a>
+</div>
 </footer>
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
+<div class="dialog-top">
+<h2 id="search-title">Where shall we look?</h2><button class="icon-button" data-close-dialog aria-label="Close search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div><label class="search-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Search projects, notes, and pages</span><input type="search" id="site-search-input" placeholder="Try source review, AWS, or authentication…" autocomplete="off"></label>
+<p class="search-status" id="site-search-status" role="status" aria-live="polite">
+</p>
+<ul class="search-results" id="site-search-results">
+</ul>
+<p class="dialog-hint">Type to filter. Use Tab or the arrow keys to explore. Esc closes.</p>
+</dialog>
+<dialog class="project-dialog" id="project-peek" aria-labelledby="peek-title">
+<div class="dialog-top">
+<p class="eyebrow" id="peek-category">Project notes</p><button class="icon-button" data-close-dialog aria-label="Close project preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<h2 id="peek-title">
+</h2>
+<p id="peek-description">
+</p>
+<ul id="peek-highlights">
+</ul>
+<div class="peek-scope" id="peek-scope">
+</div><a class="button primary" id="peek-link" href="../projects/appsec-assistant.html">Read the case study</a>
+</dialog>
 </body>
 </html>

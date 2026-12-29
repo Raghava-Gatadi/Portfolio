@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AppSec Assistant | Raghava Gatadi</title>
 <meta name="description" content="An offline Python source-security review tool: bounded same-file call-flow analysis, prioritized review queues, and evidence-rich reports.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f6f7f9">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -14,29 +14,62 @@
 <meta property="og:title" content="AppSec Assistant | Raghava Gatadi">
 <meta property="og:description" content="An offline Python source-security review tool: bounded same-file call-flow analysis, prioritized review queues, and evidence-rich reports.">
 <meta property="og:url" content="https://raghava-gatadi.github.io/Portfolio/projects/appsec-assistant.html">
-<meta property="og:image" content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.png">
+<meta property="og:image" content="https://raghava-gatadi.github.io/Portfolio/assets/social-preview.jpg">
 <meta property="og:image:alt" content="Raghava Gatadi — Application Security Engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="preload" href="../assets/fonts/Sora-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=workbench">
+<script src="../assets/js/content.js?v=workbench" defer>
+</script>
+<script src="../assets/js/site.js?v=workbench" defer>
+</script>
 </head>
-<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<body class="article-page" data-base="../"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-<a class="site-name" href="../index.html">Raghava Gatadi</a>
-<nav aria-label="Main navigation"><a href="../pages/projects.html" aria-current="page">Projects</a><a href="../pages/writing.html">Writing</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a></nav>
+<div class="wrap nav-wrap">
+<a class="brand" href="../index.html" aria-label="Raghava Gatadi home"><span class="brand-glyph" aria-hidden="true">{<i>·</i>}</span><span>Raghava<span class="brand-period">.</span></span></a>
+<nav class="desktop-nav" aria-label="Main navigation"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html">Notes</a><a href="../index.html#about">About</a>
+</nav>
+<div class="nav-actions"><button class="search-trigger js-only" data-open-search aria-label="Search the portfolio"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>/</kbd></button><a class="nav-contact" href="../pages/contact.html">Let’s talk</a>
+<details class="mobile-menu">
+<summary aria-label="Navigation menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</summary>
+<nav aria-label="Mobile navigation"><a href="../index.html#work" aria-current="page">Work</a><a href="../index.html#playground">Playground</a><a href="../pages/writing.html">Notes</a><a href="../index.html#about">About</a><a href="../pages/certifications.html">Credentials</a><a href="../pages/contact.html">Contact</a>
+</nav>
+</details>
+</div>
+</div>
 </header>
-<main id="main" tabindex="-1" class="article-main"><a class="back-link" href="../index.html#work">← Selected work</a>
+<main class="article-main wrap" id="main" tabindex="-1"><a class="back-link" href="../index.html#work">← Selected work</a>
 <header class="article-heading">
 <h1>AppSec Assistant</h1>
 <p class="article-deck">A better starting point for manual code review.</p>
 <div class="tags"><span>Python 3.11+</span><span>AST analysis</span><span>HTML / JSON / SARIF</span>
 </div><a href="https://github.com/Raghava-Gatadi/appsec-assistant">Explore the repository</a>
 </header>
+<div class="case-study-visual"><img alt="Illustrated source-review workflow linking Python code and evidence for manual analysis." height="480" src="../assets/illustrations/source-review.svg" width="760"/>
+</div>
+<details class="article-toc">
+<summary>Inside this note</summary>
+<ul>
+<li><a href="#section-1">The problem</a>
+</li>
+<li><a href="#section-2">Follow the data, keep the evidence</a>
+</li>
+<li><a href="#section-3">Built for an analyst, not an automatic verdict</a>
+</li>
+<li><a href="#section-4">Engineering choices</a>
+</li>
+<li><a href="#section-5">Validation and honest boundaries</a>
+</li>
+</ul>
+</details>
 <article class="prose">
-<h2>The problem</h2>
+<h2 id="section-1">The problem</h2>
 <p>A source repository has far more code than an analyst can read at once. I built AppSec Assistant to map entry points, request inputs, sensitive APIs, and function scopes into a useful starting queue for manual review.</p>
 <p>The tool runs locally and offline, without runtime dependencies or external services. It analyzes target code without importing or executing it.</p>
-<h2>Follow the data, keep the evidence</h2>
+<h2 id="section-2">Follow the data, keep the evidence</h2>
 <p>The Python analyzer uses the abstract syntax tree to follow request input through bounded, same-file helper calls to sensitive operations. It tracks argument binding, helper return values, and selected mitigation patterns, while retaining an explanatory trace with the finding.</p>
 <div class="case-flow">
 <div><strong>Map the surface</strong>
@@ -49,17 +82,17 @@
 <p>Evidence, verification questions, and remediation context.</p>
 </div>
 </div>
-<h2>Built for an analyst, not an automatic verdict</h2>
+<h2 id="section-3">Built for an analyst, not an automatic verdict</h2>
 <p>Reports include searchable, self-contained HTML plus text, JSON, and SARIF outputs. Findings carry evidence, CWE mappings, remediation guidance, and verification questions. A deterministic triage rank supports reading order; it is not CVSS or an exploitability probability.</p>
 <p>The tool also includes approximate JavaScript/TypeScript checks and navigation maps for other backend languages. Dependency inventories describe packages; they do not perform vulnerability-advisory lookups.</p>
-<h2>Engineering choices</h2>
+<h2 id="section-4">Engineering choices</h2>
 <ul>
 <li>Explicit depth and work budgets: unsupported resolution and exhausted analysis can mark scans incomplete.</li>
 <li>Reasoned suppressions, stable fingerprints, and reviewed baselines for repeatable review workflows.</li>
 <li>Secret values and raw source snippets are omitted from reports; report metadata is escaped.</li>
 <li>Target files are analyzed statically, with exclusions for generated and vendored code.</li>
 </ul>
-<h2>Validation and honest boundaries</h2>
+<h2 id="section-5">Validation and honest boundaries</h2>
 <p>The v0.2.0 release record documents 110 passing local unit tests and a published 28-case synthetic Python call-flow evaluation. The evaluation separates development and reserved cases and records misses and false positives. Those results are specific to the fixtures; they do not establish production-scale accuracy or performance.</p>
 <p>Python helper analysis is bounded and same-file. Cross-file resolution, general object dispatch, callbacks, and general sanitizer correctness are outside the model. JavaScript/TypeScript analysis is approximate. Every finding still needs manual validation.</p>
 <div class="highlight-box"><strong>What I want the tool to do:</strong> help an analyst decide where to look next, understand why a path deserves attention, and carry useful evidence into the review.</div><a class="evidence-link" href="https://github.com/Raghava-Gatadi/appsec-assistant">Source, documentation, release notes, and evaluation artifacts</a>
@@ -68,8 +101,35 @@
 </div>
 </main>
 <footer class="site-footer">
-<p><a href="https://github.com/Raghava-Gatadi">GitHub</a> <a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
-<p>© 2026 Raghava Gatadi</p>
+<div class="wrap footer-top"><a class="footer-signature" href="../index.html">Raghava Gatadi<span>Curiosity is part of the job.</span></a>
+<div class="footer-links"><a href="https://github.com/Raghava-Gatadi">GitHub</a><a href="https://www.linkedin.com/in/raghava-gatadi/">LinkedIn</a><a href="../pages/certifications.html">Credentials</a><a class="" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=raghava.gtd%40gmail.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+</div>
+</div>
+<div class="wrap footer-bottom"><span>© 2026 Raghava Gatadi</span><span>Made to be explored. Hosted on GitHub Pages.</span><a href="#top">Back to top</a>
+</div>
 </footer>
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title">
+<div class="dialog-top">
+<h2 id="search-title">Where shall we look?</h2><button class="icon-button" data-close-dialog aria-label="Close search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div><label class="search-field"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">Search projects, notes, and pages</span><input type="search" id="site-search-input" placeholder="Try source review, AWS, or authentication…" autocomplete="off"></label>
+<p class="search-status" id="site-search-status" role="status" aria-live="polite">
+</p>
+<ul class="search-results" id="site-search-results">
+</ul>
+<p class="dialog-hint">Type to filter. Use Tab or the arrow keys to explore. Esc closes.</p>
+</dialog>
+<dialog class="project-dialog" id="project-peek" aria-labelledby="peek-title">
+<div class="dialog-top">
+<p class="eyebrow" id="peek-category">Project notes</p><button class="icon-button" data-close-dialog aria-label="Close project preview"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<h2 id="peek-title">
+</h2>
+<p id="peek-description">
+</p>
+<ul id="peek-highlights">
+</ul>
+<div class="peek-scope" id="peek-scope">
+</div><a class="button primary" id="peek-link" href="../projects/appsec-assistant.html">Read the case study</a>
+</dialog>
 </body>
 </html>

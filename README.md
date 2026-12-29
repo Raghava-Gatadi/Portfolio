@@ -1,45 +1,54 @@
-# Raghava Gatadi — Application Security Portfolio
+# Raghava Gatadi — The security workbench
 
-[Live site](https://raghava-gatadi.github.io/Portfolio/)
+[Live portfolio](https://raghava-gatadi.github.io/Portfolio/)
 
-A static portfolio focused on web and API security, source review, security automation, and software supply-chain contributions. Hosted at the existing GitHub Pages project URL.
+An application-security portfolio with original project illustrations, a personal portrait scene, a local authorization playground, quick project previews, and a searchable notebook. The visual palette uses ink blue, slate, off-white, and muted rust.
 
-## Develop locally
+## Run locally
 
-No Node.js, package manager, build process, external fonts, or runtime CDN is required.
-
-```sh
-python3 -m http.server 8765 --bind 127.0.0.1
-```
-
-Open `http://127.0.0.1:8765/`. Python 3.9+ serves the site; the checker requires Python 3.9+.
+No package manager or build process is required to serve the site.
 
 ```sh
+python3 -m http.server 8877 --bind 127.0.0.1
 python3 tools/check_site.py
+node --check assets/js/site.js
+node --check assets/js/content.js
 ```
 
-The checker validates local links and fragments, assets, unique headings and IDs, metadata, sitemap coverage, and compatibility with the static CSP. The same check runs on pull requests and main-branch pushes. Browser checks should cover keyboard focus, a narrow phone width, and representative long-form articles.
+Open `http://127.0.0.1:8877/`. The checker needs Python 3.9+. Node is used only for optional JavaScript syntax checks, never at runtime or for GitHub Pages publishing.
 
-## Structure
+## Where things live
 
-- `index.html`: introduction, experience, projects, recent writing, and education.
-- `assets/css/site.css`: the one stylesheet: colors, layout, article styles, and print styles. The site uses no JavaScript.
-- `pages/writing.html`: the full archive, grouped by topic.
-- `pages/projects.html`, `pages/research.html`, `pages/certifications.html`, `pages/contact.html`: supporting pages.
-- `projects/appsec-assistant.html`: source-review tooling case study.
-- `posts/`: the 12 original article URLs, preserved with the shared design.
-- `sitemap.xml`, `.nojekyll`: GitHub Pages metadata.
+- `index.html`: illustrated introduction, selected projects, authorization playground, field notes, experience, and contact.
+- `assets/css/site.css`: shared responsive design, typography, dialogs, article presentation, reduced-motion and print rules.
+- `assets/js/site.js`: progressive enhancements for search, project previews, the portrait flip, the authorization demo, notebook filtering, mobile navigation, and copy-email buttons.
+- `assets/js/content.js`: the local search index and project-preview content. Update this when adding or renaming pages.
+- `assets/illustrations/`: six original SVG project and notebook covers. They explain workflows rather than presenting invented product screenshots.
+- `assets/fonts/`: self-hosted Sora variable font and its SIL Open Font License. No external font requests.
+- `pages/`: projects, notebook, research, credentials, and contact.
+- `posts/`: all 12 original article URLs, with their technical body content and examples retained.
+- `projects/appsec-assistant.html`: the source-review tooling case study.
+- `tools/check_site.py`: local file/fragment resolution, asset references, metadata, semantic landmarks, sitemap, and CSP checks.
+- `sitemap.xml` and `.nojekyll`: GitHub Pages metadata.
 
-All site resources use relative paths so the `/Portfolio/` project prefix works. To add an article, copy an article shell, give it a unique title/description/canonical URL, add it to the list on the writing page, and update `sitemap.xml`. Keep the shared header/footer consistent between pages. Verify claims and ownership before publication. Keep training, employment, research, and collaborative contributions distinct. Label illustrative code clearly.
+The production site is static HTML, CSS, JavaScript, images, and fonts. All runtime resources are local, with no external scripts, analytics, embeds, or network integrations.
 
-The current site uses the user-provided portrait, cropped and optimized as WebP. Social previews are local static artwork. Credential verification uses ordinary links to Credly, without embedded scripts or iframes. There are no analytics, tracking, forms, or third-party runtime requests.
+## Interactions and content boundaries
 
-## Resume
+The authorization playground uses fictional Maya/Leo note ownership to illustrate why a valid login also needs an object-level authorization check. It makes no HTTP requests and does not scan a visitor or any external service. The allowed, denied, missing-check, own-resource, and reset paths should be checked in the browser after changes.
 
-Contact links open a pre-addressed Gmail compose screen in a new tab; the resume-request link also fills the subject. The address remains visible for visitors who use another email service.
+Search opens from the header, `/`, or Cmd/Ctrl+K. It filters a local index; arrow keys and Tab browse destinations, and Escape closes. Project previews use native dialogs. The portrait flip is optional. Notes and projects remain ordinary HTML links, and the complete archive is present without JavaScript.
 
-The historical PDF is retained in the repository for continuity, but the site links to an email request for a current resume. The historical document contains outdated availability and retired metrics and should be replaced only after a current resume is reviewed. Do not restore its download link as-is.
+Contact links open pre-addressed Gmail compose screens. The resume-request link preserves its subject. An explicit copy-email control supports visitors who use another service.
 
-## Publishing
+Keep employment, personal projects, coursework, and collaborative work distinct. OSWE is completed, as confirmed in the current profile; preparation writeups remain training material with their original scope. Do not invent an exam date, certificate ID, independent discovery, or production outcome.
 
-The site is ordinary static HTML and remains compatible with the repository’s existing GitHub Pages deployment. Serve the repository root from the selected Pages branch. No framework hosting, environment variables, secrets, or new service accounts are needed. Before merging, run the checker and inspect desktop/mobile layouts. A previous design remains recoverable in Git history.
+The historical resume PDF remains in the repository but is not promoted by the website. It contains outdated availability and retired metrics. Replace it only after a current resume is reviewed.
+
+## Publishing and maintenance
+
+Serve the repository root from the existing GitHub Pages branch. Run the checker, verify relevant interactions and responsive breakpoints, then merge. The GitHub workflow runs the dependency-free checker with read-only permissions and pinned actions.
+
+When adding a page: use the shared shell, give it a unique title and canonical URL, update `content.js` and `sitemap.xml`, and verify the final destination links. Preserve the `/Portfolio/` prefix by using relative asset and page paths.
+
+Design research and implementation notes are recorded in [DESIGN.md](DESIGN.md). Validation scope is recorded in [REVIEW.md](REVIEW.md).
