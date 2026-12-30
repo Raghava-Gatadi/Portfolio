@@ -78,7 +78,7 @@ button { border-radius: 0; }
 .hero-footnote { display: flex; align-items: center; gap: .65rem; font-size: .875rem; color: var(--muted); margin-top: 2rem; line-height: 1.8; }
 .location-mark { font-size: 1.7rem; color: var(--rust); line-height: 1; }
 .small-separator { color: #9ca7b4; margin: 0 .35rem; }
-.hero-scene { min-width: 0; height: 35rem; position: relative; isolation: isolate; }
+.hero-scene { min-width: 0; height: 38rem; position: relative; isolation: isolate; }
 .scene-orbit { position: absolute; width: 28rem; height: 28rem; left: 1rem; top: 3.3rem; border: 1px dashed #b9c6d6; border-radius: 50%; background: radial-gradient(circle, #dfe6ef 0, #e9eef400 67%); z-index: -2; }
 .scene-orbit::after { content: ''; position: absolute; width: 22rem; height: 22rem; border: 1px solid #e0e6ee; border-radius: 50%; left: 3rem; top: 3rem; }
 .scene-code { position: absolute; width: 19rem; top: 2.3rem; left: .1rem; background: #e6edf5; border: 1px solid #c3cfdf; border-radius: .65rem; padding-bottom: 1.25rem; transform: rotate(-8deg); box-shadow: 0 12px 35px #21374c10; z-index: -1; transition: transform .5s; }
@@ -107,7 +107,7 @@ button { border-radius: 0; }
 .portrait-back h2 { font-size: 2rem; line-height: 1.2; margin-bottom: 1.2rem; }
 .portrait-back ul { padding: 0; list-style: none; font-size: .875rem; line-height: 1.8; color: #d6e1ed; margin-bottom: 1.2rem; }
 .portrait-back p:last-child { font-family: var(--serif); font-style: italic; font-size: 1rem; color: #d4b5a9; line-height: 1.5; }
-.hero-sticker { position: absolute; bottom: 2.9rem; left: .8rem; display: flex; gap: .75rem; align-items: center; padding: 1rem 1.3rem; border-radius: .65rem; background: var(--navy); color: #fff; transform: rotate(-6deg); box-shadow: 0 8px 25px #23354b25; }
+.hero-sticker { position: absolute; bottom: .3rem; left: .8rem; display: flex; gap: .75rem; align-items: center; padding: 1rem 1.3rem; border-radius: .65rem; background: var(--navy); color: #fff; transform: rotate(-6deg); box-shadow: 0 8px 25px #23354b25; }
 .hero-sticker>span { color: #c9a08f; }
 .hero-sticker .icon { width: 1.8rem; height: 1.8rem; }
 .hero-sticker strong { display: block; font-size: .875rem; font-weight: 550; }
@@ -405,12 +405,12 @@ dialog[open] { animation: dialog-in .18s ease-out; }
   .wrap { width: calc(100% - 4.5rem); }
   .home-hero { gap: 2rem; padding-block: 3.5rem; }
   .home-hero h1 { font-size: clamp(3rem,5.2vw,4rem); }
-  .hero-scene { height: 32rem; }
+  .hero-scene { height: 35rem; }
   .portrait-card { width: 17rem; height: 25rem; right: .1rem; top: 4rem; }
   .scene-code { width: 16.8rem; left: -.3rem; top: 2rem; }
   .scene-orbit { width: 24rem; height: 24rem; top: 4rem; left: 0; }
   .scene-orbit::after { width: 19rem; height: 19rem; left: 2.5rem; top: 2.5rem; }
-  .hero-sticker { left: -.3rem; bottom: 2rem; padding: .8rem 1rem; }
+  .hero-sticker { left: -.3rem; bottom: .3rem; padding: .8rem 1rem; }
   .hero-sticker strong { font-size: .875rem; }
   .hero-sticker div>span { font-size: .875rem; }
   .hero-buttons { gap: 1rem; }
@@ -444,13 +444,13 @@ dialog[open] { animation: dialog-in .18s ease-out; }
   .hero-buttons { flex-direction: column; align-items: flex-start; gap: .75rem; }
   .hero-buttons .button { min-height: 3.1rem; }
   .hero-footnote { font-size: .875rem; max-width: 20rem; }
-  .hero-scene { height: 30rem; }
+  .hero-scene { height: 32rem; }
   .portrait-card { width: 15rem; height: 22rem; right: .3rem; top: 3.6rem; }
   .scene-code { width: 14.5rem; left: -.3rem; top: 1.3rem; }
   .scene-code code { font-size: .875rem; padding-inline: 1rem; }
   .scene-orbit { width: 19rem; height: 19rem; top: 4.5rem; }
   .scene-orbit::after { width: 15rem; height: 15rem; left: 2rem; top: 2rem; }
-  .hero-sticker { bottom: 2rem; left: -.3rem; gap: .6rem; padding: .7rem .8rem; }
+  .hero-sticker { bottom: .3rem; left: -.3rem; gap: .6rem; padding: .7rem .8rem; }
   .hero-sticker .icon { width: 1.4rem; height: 1.4rem; }
   .hand-note { font-size: 1rem; right: .3rem; }
   .portrait-caption span:first-child { font-size: 1rem; }
@@ -556,12 +556,12 @@ dialog[open] { animation: dialog-in .18s ease-out; }
   .hero-buttons .button.subtle { padding-inline: 0; gap: .35rem; }
   .hero-buttons .icon { width: .85rem; height: .85rem; }
   .hero-footnote { font-size: .875rem; max-width: none; margin-top: 1.7rem; }
-  .hero-scene { width: min(24rem,100%); height: 30rem; margin-inline: auto; }
+  .hero-scene { width: min(24rem,100%); height: 33rem; margin-inline: auto; }
   .portrait-card { width: 16.3rem; height: 23.8rem; right: .6rem; top: 3.4rem; }
   .scene-code { width: 16.5rem; left: .1rem; top: 1rem; }
   .scene-orbit { width: 21rem; height: 21rem; top: 4rem; left: .1rem; }
   .scene-orbit::after { width: 17rem; height: 17rem; left: 2rem; top: 2rem; }
-  .hero-sticker { left: .2rem; bottom: 1rem; padding: .8rem 1rem; }
+  .hero-sticker { left: .2rem; bottom: .3rem; padding: .8rem 1rem; }
   .hero-sticker strong { font-size: .875rem; }
   .hero-sticker div>span { font-size: .875rem; }
   .portrait-caption span:first-child { font-size: 1.12rem; }
@@ -730,12 +730,12 @@ dialog[open] { animation: dialog-in .18s ease-out; }
   .home-hero h1 { font-size: 2.55rem; }
   .hero-buttons { gap: .65rem; }
   .hero-buttons .button { font-size: .875rem; }
-  .hero-scene { height: 27rem; }
+  .hero-scene { height: 30rem; }
   .portrait-card { width: 14.5rem; height: 21.4rem; right: .7rem; top: 3.4rem; }
   .scene-code { width: 14.5rem; }
   .scene-orbit { width: 18rem; height: 18rem; }
   .scene-orbit::after { width: 14rem; height: 14rem; }
-  .hero-sticker { padding: .7rem .8rem; bottom: .2rem; }
+  .hero-sticker { padding: .7rem .8rem; bottom: .3rem; }
   .hero-sticker strong { font-size: .875rem; }
   .hero-sticker div>span { font-size: .875rem; }
   .hero-sticker .icon { width: 1.2rem; height: 1.2rem; }
@@ -777,3 +777,21 @@ dialog[open] { animation: dialog-in .18s ease-out; }
 .lab-board.guard-enabled [data-policy-line] { color: #416c60; }
 
 .case-flow p, .peek-scope, .oswe-card .credential-scope { font-size: 1rem; }
+
+/* Keep the back of the portrait card inside its frame on smaller screens. */
+@media (max-width: 1150px) {
+  .portrait-back { padding: 1.1rem 1.2rem; }
+  .portrait-back .back-mark { font-size: 1.5rem; margin-bottom: .7rem; }
+  .portrait-back .eyebrow { margin-bottom: .4rem; }
+  .portrait-back h2 { font-size: 1.6rem; margin-bottom: .6rem; }
+  .portrait-back ul { line-height: 1.6; margin-bottom: .6rem; }
+}
+@media (max-width: 900px) {
+  .portrait-back { padding: .9rem 1rem; }
+  .portrait-back .back-mark { margin-bottom: .4rem; }
+  .portrait-back h2 { font-size: 1.45rem; margin-bottom: .5rem; }
+  .flip-button { bottom: -1.9rem; }
+}
+@media (max-width: 360px) {
+  .portrait-back .back-mark { display: none; }
+}
