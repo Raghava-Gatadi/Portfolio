@@ -78,7 +78,10 @@ button { border-radius: 0; }
 .hero-footnote { display: flex; align-items: center; gap: .65rem; font-size: .875rem; color: var(--muted); margin-top: 2rem; line-height: 1.8; }
 .location-mark { font-size: 1.7rem; color: var(--rust); line-height: 1; }
 .small-separator { color: #9ca7b4; margin: 0 .35rem; }
-.hero-scene { min-width: 0; height: 38rem; position: relative; isolation: isolate; }
+.hero-scene { min-width: 0; position: relative; isolation: isolate; }
+.hero-artwork { height: 35rem; position: relative; }
+/* Keep the badge and flip control in normal flow, clear of both card faces. */
+.scene-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1rem; padding-top: .5rem; }
 .scene-orbit { position: absolute; width: 28rem; height: 28rem; left: 1rem; top: 3.3rem; border: 1px dashed #b9c6d6; border-radius: 50%; background: radial-gradient(circle, #dfe6ef 0, #e9eef400 67%); z-index: -2; }
 .scene-orbit::after { content: ''; position: absolute; width: 22rem; height: 22rem; border: 1px solid #e0e6ee; border-radius: 50%; left: 3rem; top: 3rem; }
 .scene-code { position: absolute; width: 19rem; top: 2.3rem; left: .1rem; background: #e6edf5; border: 1px solid #c3cfdf; border-radius: .65rem; padding-bottom: 1.25rem; transform: rotate(-8deg); box-shadow: 0 12px 35px #21374c10; z-index: -1; transition: transform .5s; }
@@ -96,24 +99,25 @@ button { border-radius: 0; }
 .portrait-inner { height: 100%; position: relative; transform-style: preserve-3d; transition: transform .75s cubic-bezier(.22,.7,.25,1); }
 .portrait-card.is-flipped .portrait-inner { transform: rotateY(180deg); }
 .portrait-front, .portrait-back { position: absolute; inset: 0; border: 1px solid #c9d1db; border-radius: .45rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 14px 40px #23364c20; overflow: hidden; }
-.portrait-front { padding: .75rem .75rem 0; background: white; }
-.portrait-front img { width: 100%; height: calc(100% - 4.6rem); object-fit: cover; object-position: 50% 25%; border-radius: .15rem; }
-.portrait-caption { padding: .8rem .15rem; display: flex; flex-direction: column; gap: .1rem; }
+.portrait-front { padding: .75rem .75rem 0; background: white; display: flex; flex-direction: column; }
+.portrait-front img { width: 100%; height: 0; min-height: 0; flex: 1; object-fit: cover; object-position: 50% 25%; border-radius: .15rem; }
+.portrait-caption { flex-shrink: 0; padding: .8rem .15rem; display: flex; flex-direction: column; gap: .1rem; }
 .portrait-caption span:first-child { font: 1.16rem/1.4 var(--serif); color: var(--ink); }
 .portrait-caption span:last-child { color: var(--muted); font-size: .875rem; }
-.portrait-back { transform: rotateY(180deg); background: var(--navy); color: #fff; padding: 1.6rem; }
-.back-mark { font: 2rem var(--mono); color: #b4c6dc; margin-bottom: 1.7rem; }
-.portrait-back .eyebrow { color: #b7c9dc; font-size: .875rem; margin-bottom: .7rem; }
-.portrait-back h2 { font-size: 2rem; line-height: 1.2; margin-bottom: 1.2rem; }
-.portrait-back ul { padding: 0; list-style: none; font-size: .875rem; line-height: 1.8; color: #d6e1ed; margin-bottom: 1.2rem; }
-.portrait-back p:last-child { font-family: var(--serif); font-style: italic; font-size: 1rem; color: #d4b5a9; line-height: 1.5; }
-.hero-sticker { position: absolute; bottom: .3rem; left: .8rem; display: flex; gap: .75rem; align-items: center; padding: 1rem 1.3rem; border-radius: .65rem; background: var(--navy); color: #fff; transform: rotate(-6deg); box-shadow: 0 8px 25px #23354b25; }
+.portrait-back { transform: rotateY(180deg); background: var(--navy); color: #fff; padding: 1.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: .3rem; }
+.portrait-back>* { flex-shrink: 0; }
+.back-mark { font: 1.5rem/1.1 var(--mono); color: #b4c6dc; margin: 0; }
+.portrait-back .eyebrow { color: #b7c9dc; font-size: .875rem; margin: 0; }
+.portrait-back h2 { font-size: 2rem; line-height: 1.2; margin: 0; }
+.portrait-back ul { padding: 0; list-style: none; font-size: .875rem; line-height: 1.6; color: #d6e1ed; margin: 0; }
+.portrait-back p:last-child { font-family: var(--serif); font-style: italic; font-size: 1rem; color: #d4b5a9; line-height: 1.5; margin: 0; }
+.hero-sticker { display: flex; gap: .75rem; align-items: center; padding: 1rem 1.3rem; border-radius: .65rem; background: var(--navy); color: #fff; box-shadow: 0 8px 25px #23354b25; }
 .hero-sticker>span { color: #c9a08f; }
 .hero-sticker .icon { width: 1.8rem; height: 1.8rem; }
 .hero-sticker strong { display: block; font-size: .875rem; font-weight: 550; }
 .hero-sticker div>span { display: block; font-size: .875rem; color: #bdcad9; margin-top: .1rem; }
 .hand-note { position: absolute; right: 1.2rem; top: .4rem; font: italic 1.2rem var(--serif); color: var(--rust); transform: rotate(7deg); }
-.flip-button { position: absolute; bottom: -.6rem; right: .5rem; align-items: center; gap: .5rem; color: var(--muted); background: none; border: 0; padding: .5rem; font-size: .875rem; min-height: 2.7rem; }
+.flip-button { margin-left: auto; flex-shrink: 0; align-items: center; gap: .5rem; color: var(--muted); background: none; border: 0; padding: .5rem; font-size: .875rem; min-height: 2.7rem; }
 .flip-button .icon { width: 1rem; height: 1rem; }
 .flip-button:hover { color: var(--rust); }
 .scene-cross { position: absolute; color: #8da2ba; font: 2rem var(--mono); line-height: 1; }
@@ -405,12 +409,12 @@ dialog[open] { animation: dialog-in .18s ease-out; }
   .wrap { width: calc(100% - 4.5rem); }
   .home-hero { gap: 2rem; padding-block: 3.5rem; }
   .home-hero h1 { font-size: clamp(3rem,5.2vw,4rem); }
-  .hero-scene { height: 35rem; }
+  .hero-artwork { height: 32rem; }
   .portrait-card { width: 17rem; height: 25rem; right: .1rem; top: 4rem; }
   .scene-code { width: 16.8rem; left: -.3rem; top: 2rem; }
   .scene-orbit { width: 24rem; height: 24rem; top: 4rem; left: 0; }
   .scene-orbit::after { width: 19rem; height: 19rem; left: 2.5rem; top: 2.5rem; }
-  .hero-sticker { left: -.3rem; bottom: .3rem; padding: .8rem 1rem; }
+  .hero-sticker { padding: .8rem 1rem; }
   .hero-sticker strong { font-size: .875rem; }
   .hero-sticker div>span { font-size: .875rem; }
   .hero-buttons { gap: 1rem; }
@@ -444,25 +448,23 @@ dialog[open] { animation: dialog-in .18s ease-out; }
   .hero-buttons { flex-direction: column; align-items: flex-start; gap: .75rem; }
   .hero-buttons .button { min-height: 3.1rem; }
   .hero-footnote { font-size: .875rem; max-width: 20rem; }
-  .hero-scene { height: 32rem; }
+  .hero-artwork { height: 30rem; }
   .portrait-card { width: 15rem; height: 22rem; right: .3rem; top: 3.6rem; }
   .scene-code { width: 14.5rem; left: -.3rem; top: 1.3rem; }
   .scene-code code { font-size: .875rem; padding-inline: 1rem; }
   .scene-orbit { width: 19rem; height: 19rem; top: 4.5rem; }
   .scene-orbit::after { width: 15rem; height: 15rem; left: 2rem; top: 2rem; }
-  .hero-sticker { bottom: .3rem; left: -.3rem; gap: .6rem; padding: .7rem .8rem; }
+  .hero-sticker { gap: .6rem; padding: .7rem .8rem; }
   .hero-sticker .icon { width: 1.4rem; height: 1.4rem; }
   .hand-note { font-size: 1rem; right: .3rem; }
   .portrait-caption span:first-child { font-size: 1rem; }
   .portrait-caption span:last-child { font-size: .875rem; }
   .portrait-caption { padding-top: .6rem; }
-  .portrait-front img { height: calc(100% - 4rem); }
   .portrait-back { padding: 1.2rem; }
-  .back-mark { margin-bottom: 1rem; }
-  .portrait-back h2 { font-size: 1.7rem; margin-bottom: .8rem; }
-  .portrait-back ul { font-size: .875rem; margin-bottom: .8rem; }
+  .portrait-back h2 { font-size: 1.7rem; }
+  .portrait-back ul { font-size: .875rem; }
   .portrait-back p:last-child { font-size: .875rem; }
-  .flip-button { font-size: .875rem; bottom: -.3rem; right: 0; }
+  .flip-button { font-size: .875rem; }
   .cross-b { right: -.2rem; }
   .affiliation-strip>.wrap { flex-wrap: wrap; gap: .7rem 2rem; justify-content: flex-start; padding-block: 1.3rem; }
   .affiliation-strip p { width: 100%; max-width: none; margin-bottom: .2rem; }
@@ -556,21 +558,21 @@ dialog[open] { animation: dialog-in .18s ease-out; }
   .hero-buttons .button.subtle { padding-inline: 0; gap: .35rem; }
   .hero-buttons .icon { width: .85rem; height: .85rem; }
   .hero-footnote { font-size: .875rem; max-width: none; margin-top: 1.7rem; }
-  .hero-scene { width: min(24rem,100%); height: 33rem; margin-inline: auto; }
+  .hero-scene { width: min(24rem,100%); margin-inline: auto; }
+  .hero-artwork { height: 30rem; }
   .portrait-card { width: 16.3rem; height: 23.8rem; right: .6rem; top: 3.4rem; }
   .scene-code { width: 16.5rem; left: .1rem; top: 1rem; }
   .scene-orbit { width: 21rem; height: 21rem; top: 4rem; left: .1rem; }
   .scene-orbit::after { width: 17rem; height: 17rem; left: 2rem; top: 2rem; }
-  .hero-sticker { left: .2rem; bottom: .3rem; padding: .8rem 1rem; }
+  .hero-sticker { padding: .8rem 1rem; }
   .hero-sticker strong { font-size: .875rem; }
   .hero-sticker div>span { font-size: .875rem; }
   .portrait-caption span:first-child { font-size: 1.12rem; }
   .portrait-caption span:last-child { font-size: .875rem; }
-  .portrait-front img { height: calc(100% - 4.3rem); }
   .hand-note { font-size: 1.1rem; right: .4rem; top: -.2rem; }
   .cross-a { left: .1rem; bottom: 8rem; }
   .cross-b { right: -.2rem; top: 7rem; font-size: 1.7rem; }
-  .flip-button { bottom: -1.9rem; right: 0; font-size: .875rem; }
+  .flip-button { font-size: .875rem; }
   .portrait-back h2 { font-size: 1.85rem; }
   .portrait-back ul { font-size: .875rem; }
   .back-mark { font-size: 1.7rem; }
@@ -730,12 +732,12 @@ dialog[open] { animation: dialog-in .18s ease-out; }
   .home-hero h1 { font-size: 2.55rem; }
   .hero-buttons { gap: .65rem; }
   .hero-buttons .button { font-size: .875rem; }
-  .hero-scene { height: 30rem; }
+  .hero-artwork { height: 27rem; }
   .portrait-card { width: 14.5rem; height: 21.4rem; right: .7rem; top: 3.4rem; }
   .scene-code { width: 14.5rem; }
   .scene-orbit { width: 18rem; height: 18rem; }
   .scene-orbit::after { width: 14rem; height: 14rem; }
-  .hero-sticker { padding: .7rem .8rem; bottom: .3rem; }
+  .hero-sticker { padding: .7rem .8rem; }
   .hero-sticker strong { font-size: .875rem; }
   .hero-sticker div>span { font-size: .875rem; }
   .hero-sticker .icon { width: 1.2rem; height: 1.2rem; }
@@ -777,21 +779,3 @@ dialog[open] { animation: dialog-in .18s ease-out; }
 .lab-board.guard-enabled [data-policy-line] { color: #416c60; }
 
 .case-flow p, .peek-scope, .oswe-card .credential-scope { font-size: 1rem; }
-
-/* Keep the back of the portrait card inside its frame on smaller screens. */
-@media (max-width: 1150px) {
-  .portrait-back { padding: 1.1rem 1.2rem; }
-  .portrait-back .back-mark { font-size: 1.5rem; margin-bottom: .7rem; }
-  .portrait-back .eyebrow { margin-bottom: .4rem; }
-  .portrait-back h2 { font-size: 1.6rem; margin-bottom: .6rem; }
-  .portrait-back ul { line-height: 1.6; margin-bottom: .6rem; }
-}
-@media (max-width: 900px) {
-  .portrait-back { padding: .9rem 1rem; }
-  .portrait-back .back-mark { margin-bottom: .4rem; }
-  .portrait-back h2 { font-size: 1.45rem; margin-bottom: .5rem; }
-  .flip-button { bottom: -1.9rem; }
-}
-@media (max-width: 360px) {
-  .portrait-back .back-mark { display: none; }
-}

@@ -32,3 +32,9 @@ The demo is a deliberately small educational model, not an application assessmen
 Removed the header search control, dialog, index, keyboard shortcuts, and notebook text search. Kept notebook topic buttons and project previews. Replaced the generic tab icon with an RG monogram at a new asset URL to avoid the old cached icon.
 
 Follow-up verification: all 19 pages and 619 local references pass the checker; both scripts pass syntax checks. Browser checks confirmed no search controls, no dialog from `/`, working project preview and Escape dismissal, two Research notes and all 12 notes through topic buttons, no 390px overflow, and no console warnings or errors. Refreshed the social preview to show the simplified header.
+
+## Portrait badge layout correction
+
+Replaced the positioning approach in ea4461c with a dedicated artwork container and a normal-flow row for the OSWE badge and flip control. The row wraps on narrow screens. Both portrait faces use flexible internal spacing so captions and reverse-side notes stay inside the frame. Refreshed the shared CSS URL and social preview. The earlier commit remains in history with its changes superseded.
+
+Browser checks at 320, 360, 390, 650, 651, 768, 900, 901, 1150, 1151, 1280, and 1440px confirm no card/badge/control intersections or document overflow. Reverse-card content fits at all checked widths; both flip directions work. Static validation passes all 19 pages and 619 local references.
