@@ -38,3 +38,7 @@ Follow-up verification: all 19 pages and 619 local references pass the checker; 
 Replaced the positioning approach in ea4461c with a dedicated artwork container and a normal-flow row for the OSWE badge and flip control. The row wraps on narrow screens. Both portrait faces use flexible internal spacing so captions and reverse-side notes stay inside the frame. Refreshed the shared CSS URL and social preview. The earlier commit remains in history with its changes superseded.
 
 Browser checks at 320, 360, 390, 650, 651, 768, 900, 901, 1150, 1151, 1280, and 1440px confirm no card/badge/control intersections or document overflow. Reverse-card content fits at all checked widths; both flip directions work. Static validation passes all 19 pages and 619 local references.
+
+## Standalone OSWE learning story
+
+Added “My OSWE plan lasted about a day” using the full article text supplied by Raghava, with its December 30, 2026 publication date and a native portfolio URL. The homepage, Notes archive, Learning topic filter, credentials page, and sitemap link to it. No LinkedIn article embed or redirect was added. Validation passes 20 pages and 651 references; browser checks cover article layouts at 320, 390, 768, and 1440px, section anchors, homepage and credentials links, and Learning/All filters (1 and 13 notes).
