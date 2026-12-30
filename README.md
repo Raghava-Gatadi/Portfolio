@@ -26,7 +26,7 @@ Open `http://127.0.0.1:8877/`. The checker needs Python 3.9+. Node is used only 
 - `assets/illustrations/`: six original SVG project and notebook covers. They explain workflows rather than presenting invented product screenshots.
 - `assets/fonts/`: self-hosted Sora variable font and its SIL Open Font License. No external font requests.
 - `pages/`: projects, notebook, research, credentials, and contact.
-- `posts/`: all 12 original article URLs, with their technical body content and examples retained.
+- `posts/`: the 12 original articles, with their technical body content and examples retained, plus the standalone OSWE learning story.
 - `projects/appsec-assistant.html`: the source-review tooling case study.
 - `tools/check_site.py`: local file/fragment resolution, asset references, metadata, semantic landmarks, sitemap, and CSP checks.
 - `sitemap.xml` and `.nojekyll`: GitHub Pages metadata.
